@@ -37,11 +37,17 @@
   const policy = window.trustedTypes && trustedTypes.createPolicy('shuddha', {
     createScriptURL: u => { if (u !== 'dsp.js') throw new TypeError('Blocked script URL'); return u; },
   });
-  const worker = new Worker(policy ? policy.createScriptURL('dsp.js') : 'dsp.js');
+  let worker = null;
+  function startWorker() {
+    worker = new Worker(policy ? policy.createScriptURL('dsp.js') : 'dsp.js');
+    worker.onmessage = onWorker;
+    worker.onerror = () => { busy = false; setBusy(null); toast('The audio engine stopped. Reload the page and try again.', true); };
+  }
 
   let ctx = null, orig = null, proc = null, procData = null, baseName = 'voice';
   let inStats = null, outStats = null, hum = 0;
-  let busy = false, dirty = false, jobId = 0, firstJob = 1, debounce = 0;
+  let busy = false, dirty = false, jobId = 0, firstJob = 1, debounce = 0, skipLoaded = 0;
+  let runningS = '', doneS = ''; // settings (as JSON) of the job in flight and of the result on screen
   let srcO = null, srcP = null, gO = null, gP = null, playing = false, t0 = 0, off = 0, before = false;
 
   const audio = () => ctx || (ctx = new AudioContext({ sampleRate: SR }));
@@ -51,12 +57,13 @@
   const dbText = (v, unit) => (Number.isFinite(v) ? `${v.toFixed(1)} ${unit}` : '–');
 
   let toastTimer = 0;
-  function toast(msg) {
+  function toast(msg, error = false) {
     const t = $('toast');
     t.textContent = msg;
+    t.classList.toggle('error', error);
     t.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('show'), 5000);
+    toastTimer = setTimeout(() => t.classList.remove('show'), error ? 10000 : 5000); // errors stay up long enough to read
   }
 
   /* ---------- settings UI ---------- */
@@ -102,15 +109,43 @@
     render();
     store.set(KEY, JSON.stringify(S));
     schedule();
+    commit();
     toast('Settings reset to defaults.');
   });
 
+  /* ---------- undo / redo of settings ---------- */
+  // A slider drag fires many input events but one change event, so each drag is one undo step.
+  const undoStack = [], redoStack = [];
+  let committed = JSON.stringify(S);
+  function histButtons() { $('undo').disabled = !undoStack.length; $('redo').disabled = !redoStack.length; }
+  function commit() {
+    const now = JSON.stringify(S);
+    if (now === committed) return;
+    undoStack.push(committed);
+    if (undoStack.length > 100) undoStack.shift();
+    redoStack.length = 0;
+    committed = now;
+    histButtons();
+  }
+  function step(from, to) {
+    if (!from.length) return;
+    to.push(JSON.stringify(S));
+    S = sanitize(JSON.parse(from.pop()));
+    committed = JSON.stringify(S);
+    render(); store.set(KEY, committed); schedule(); histButtons();
+  }
+  const undo = () => step(undoStack, redoStack), redo = () => step(redoStack, undoStack);
+  form.addEventListener('change', commit);
+  $('undo').addEventListener('click', undo);
+  $('redo').addEventListener('click', redo);
+
   /* ---------- processing ---------- */
-  function setBusy(p) {
+  const STAGES = { analyse: 'Analysing', filter: 'Low cut and hum', noise: 'Reducing noise', finish: 'EQ and loudness' };
+  function setBusy(p, stage) {
     $('busy').hidden = p === null;
     if (p !== null) {
       $('bar').style.transform = `scaleX(${p})`;
-      $('busyText').textContent = `Cleaning ${Math.round(p * 100)}%`;
+      $('busyText').textContent = `${STAGES[stage] || 'Cleaning'} ${Math.round(p * 100)}%`;
     }
     $('dl').disabled = p !== null || !procData;
   }
@@ -122,28 +157,61 @@
   function run() {
     if (busy) { dirty = true; return; }
     busy = true; dirty = false;
+    runningS = JSON.stringify(S);
     setBusy(0);
     worker.postMessage({ type: 'process', id: ++jobId, settings: { ...S, target: Number(S.target) } });
   }
-  worker.onmessage = ({ data: m }) => {
+  function onWorker({ data: m }) {
     if (m.type === 'loaded') {
+      if (skipLoaded) { skipLoaded--; return; } // the same file, reloaded after a cancel
       inStats = m; hum = m.hum;
       humNote(); meters(); run();
     } else if (m.type === 'progress') {
-      if (m.id >= firstJob) setBusy(m.p);
+      if (m.id >= firstJob) setBusy(m.p, m.stage);
     } else if (m.type === 'done' || m.type === 'error') {
       busy = false;
       if (m.id < firstJob) { if (dirty) run(); return; } // result for a previous file; 'loaded' starts the new job
-      if (m.type === 'error') { setBusy(null); toast(`Processing failed: ${m.message}`); return; }
-      procData = m.out; outStats = m;
+      if (m.type === 'error') { setBusy(null); toast(`Processing failed: ${m.message}`, true); return; }
+      procData = m.out; outStats = m; doneS = runningS;
       proc = audio().createBuffer(1, procData.length, SR);
       proc.copyToChannel(procData, 0);
       setBusy(null); meters(); peaksFor(); draw();
       if (playing) play(pos());
       if (dirty) run();
     }
-  };
-  worker.onerror = () => { busy = false; setBusy(null); toast('The audio engine stopped. Reload the page and try again.'); };
+  }
+  startWorker();
+
+  // A worker busy with a long file can't read messages, so cancelling means replacing it.
+  $('cancel').addEventListener('pointerdown', e => e.stopPropagation()); // don't seek the waveform underneath
+  $('cancel').addEventListener('click', () => {
+    clearTimeout(debounce);
+    worker.terminate();
+    startWorker();
+    busy = dirty = false;
+    if (!proc) { closeFile(); toast('Cancelled.'); return; }
+    // Go back to the settings of the result on screen; the cancelled ones can be brought back with Redo.
+    const cur = JSON.stringify(S);
+    if (cur !== doneS) {
+      if (undoStack[undoStack.length - 1] === doneS) undoStack.pop();
+      redoStack.push(cur);
+    }
+    S = sanitize(JSON.parse(doneS));
+    committed = doneS;
+    render(); store.set(KEY, doneS); histButtons();
+    skipLoaded++;
+    worker.postMessage({ type: 'load', samples: orig.getChannelData(0).slice(), sr: SR });
+    setBusy(null);
+    toast('Cancelled. Back to the last finished result.');
+  });
+  function closeFile() {
+    stop();
+    orig = proc = procData = inStats = outStats = null;
+    doneS = '';
+    setBusy(null);
+    $('editor').hidden = true;
+    $('drop').hidden = false;
+  }
 
   function meters() {
     $('mIn').textContent = inStats ? dbText(inStats.lufs, 'LUFS') : '–';
@@ -154,19 +222,19 @@
 
   /* ---------- loading ---------- */
   async function load(blob, name) {
-    if (!blob.size) return toast('That file is empty.');
-    if (blob.size > MAX_BYTES) return toast('That file is over 1 GB. Export just the audio from your editor and try again.');
-    if (name && !EXT.test(name) && !/^(audio|video)\//.test(blob.type)) return toast('That doesn\'t look like an audio or video file.');
+    if (!blob.size) return toast('That file is empty.', true);
+    if (blob.size > MAX_BYTES) return toast('That file is over 1 GB. Export just the audio from your editor and try again.', true);
+    if (name && !EXT.test(name) && !/^(audio|video)\//.test(blob.type)) return toast('That doesn\'t look like an audio or video file.', true);
     stop();
     toast('Reading the file…');
     let decoded;
     try {
       decoded = await audio().decodeAudioData(await blob.arrayBuffer());
     } catch (e) {
-      return toast('Couldn\'t read any audio from that file. Try a WAV or MP3 export.');
+      return toast('Couldn\'t read any audio from that file. Try a WAV or MP3 export.', true);
     }
-    if (!decoded.length) return toast('That file has no audio in it.');
-    if (decoded.duration > MAX_SEC) return toast('That\'s longer than 30 minutes. Split it into parts first.');
+    if (!decoded.length) return toast('That file has no audio in it.', true);
+    if (decoded.duration > MAX_SEC) return toast('That\'s longer than 30 minutes. Split it into parts first.', true);
 
     // Voice tool: work in mono. Average the channels.
     const n = decoded.length, mono = new Float32Array(n), ch = decoded.numberOfChannels;
@@ -177,18 +245,19 @@
     orig = audio().createBuffer(1, n, SR);
     orig.copyToChannel(mono, 0);
     proc = procData = inStats = outStats = null;
-    hum = 0; off = 0; firstJob = jobId + 1; dirty = false;
+    hum = 0; off = 0; firstJob = jobId + 1; dirty = false; doneS = '';
     worker.postMessage({ type: 'load', samples: mono, sr: SR }, [mono.buffer]);
 
     baseName = (name || 'recording').replace(/\.[^.]+$/, '').replace(/[^\w\-. ()]+/g, '_').slice(0, 80) || 'voice';
+    const size = blob.size < 1e6 ? `${Math.max(1, Math.round(blob.size / 1e3))} KB` : `${(blob.size / 1e6).toFixed(1)} MB`;
     $('fname').textContent = name || 'Recording';
     $('fname').title = name || '';
-    $('finfo').textContent = `${clock(decoded.duration).replace(/\.\d$/, '')} · ${ch > 1 ? `${ch} ch → mono` : 'mono'} · 48 kHz`;
+    $('finfo').textContent = `${clock(decoded.duration).replace(/\.\d$/, '')} · ${size} · ${ch > 1 ? `${ch} ch → mono` : 'mono'} · 48 kHz`;
     $('drop').hidden = true;
     $('editor').hidden = false;
     $('toast').classList.remove('show');
     $('wavebox').setAttribute('aria-valuemax', Math.floor(dur()));
-    meters(); humNote(); setBusy(0); peaksFor(); draw(); tick();
+    meters(); humNote(); setBusy(0, 'analyse'); peaksFor(); draw(); ruler(); tick();
   }
 
   $('pick').addEventListener('click', () => $('file').click());
@@ -214,13 +283,13 @@
   let rec = null, recTimer = 0;
   $('rec').addEventListener('click', async () => {
     if (rec) { rec.stop(); return; }
-    if (!navigator.mediaDevices || !window.MediaRecorder) return toast('This browser can\'t record audio.');
+    if (!navigator.mediaDevices || !window.MediaRecorder) return toast('This browser can\'t record audio.', true);
     let stream;
     try {
       // Raw input: the browser's own noise suppression would fight ours.
       stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
     } catch (e) {
-      return toast('Microphone access was blocked. Allow it in the address bar and try again.');
+      return toast('Microphone access was blocked. Allow it in the address bar and try again.', true);
     }
     const chunks = [], started = Date.now();
     rec = new MediaRecorder(stream);
@@ -357,7 +426,24 @@
     bars(pkO, css.getPropertyValue('--before').trim(), matchGain());
     if (pkP) bars(pkP, css.getPropertyValue('--after').trim(), 1);
   }
-  new ResizeObserver(() => { peaksFor(); draw(); tick(); }).observe(cv);
+  new ResizeObserver(() => { peaksFor(); draw(); ruler(); tick(); }).observe(cv);
+
+  // Time labels under the waveform, spaced so they never crowd: the step grows with the file length.
+  function ruler() {
+    const r = $('ruler'), d = dur(), w = r.clientWidth;
+    if (!d || !w) { r.replaceChildren(); return; }
+    const step = [0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600].find(s => (s / d) * w >= 80) || 600;
+    const label = t => (step < 1 ? clock(t) : clock(t).replace(/\.\d$/, ''));
+    const marks = [];
+    for (let t = 0; t <= d - step * 0.75; t += step) marks.push(t);
+    marks.push(d);
+    r.replaceChildren(...marks.map(t => {
+      const s = document.createElement('span');
+      s.style.left = `${(t / d) * 100}%`;
+      s.textContent = label(t);
+      return s;
+    }));
+  }
 
   const box = $('wavebox');
   let dragging = false, wasPlaying = false;
@@ -386,6 +472,12 @@
   });
 
   addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && (k === 'z' || k === 'y')) {
+      e.preventDefault();
+      if (k === 'y' || e.shiftKey) redo(); else undo();
+      return;
+    }
     if (!orig || e.ctrlKey || e.metaKey || e.altKey) return;
     const tag = e.target.tagName;
     if (tag === 'INPUT' || tag === 'BUTTON' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'A') return;

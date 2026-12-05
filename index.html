@@ -11,8 +11,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-site-verification" content="qpjeDFTM0J0MTfPl4kv9-hMPLfjeNFKUhhZYTMNQaiA" />
 <link rel="canonical" href="https://dszae.github.io/Shuddha-Voice/">
-<meta name="theme-color" content="#f2eee5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#17191b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shuddha Voice">
 <meta property="og:url" content="https://dszae.github.io/Shuddha-Voice/">
@@ -66,6 +65,8 @@
         "Leveler (compressor)",
         "Loudness normalisation to -14, -16 or -23 LUFS with a -1 dBFS limiter",
         "Before and after comparison at matched loudness",
+        "Undo and redo of settings changes",
+        "Processing stages shown, with a Cancel button",
         "Microphone recording",
         "48 kHz 24-bit WAV export",
         "Works on audio and video files: WAV, MP3, M4A, AAC, OGG, FLAC, MP4, MOV, WEBM"
@@ -162,18 +163,24 @@
           <h2 id="fname">recording</h2>
           <p id="finfo" class="muted"></p>
         </div>
-        <div class="head-actions">
-          <button id="another" class="btn ghost" type="button">Open another</button>
-          <button id="dl" class="btn primary" type="button" disabled>Download WAV</button>
+        <div class="head-side">
+          <div class="head-actions">
+            <button id="undo" class="icon-btn" type="button" aria-label="Undo" title="Undo (Ctrl+Z)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button id="redo" class="icon-btn" type="button" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button id="another" class="btn ghost" type="button">Open another</button>
+            <button id="dl" class="btn primary" type="button" disabled>Download WAV</button>
+          </div>
+          <p class="fine">48&nbsp;kHz, 24-bit mono WAV. Your original file isn't changed.</p>
         </div>
       </div>
 
       <div id="wavebox" class="wavebox" role="slider" tabindex="0" aria-label="Playback position" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00">
         <canvas id="wave"></canvas>
         <div id="cursor" class="cursor" aria-hidden="true"></div>
-        <div id="busy" class="busy" hidden><span class="bar"><span id="bar"></span></span><span id="busyText">Cleaning</span></div>
+        <div id="busy" class="busy" role="status" hidden><span class="bar"><span id="bar"></span></span><span id="busyText">Cleaning</span><button id="cancel" type="button">Cancel</button></div>
         <div class="legend" aria-hidden="true"><span class="k-before">Before</span><span class="k-after">After</span></div>
       </div>
+      <div id="ruler" class="ruler" aria-hidden="true"></div>
 
       <div class="transport">
         <button id="play" class="play" type="button" aria-label="Play">
@@ -246,7 +253,7 @@
     </section>
   </form>
 
-  <p class="keys"><span><kbd>Space</kbd> play or pause</span><span><kbd>B</kbd> before / after</span><span><kbd>←</kbd> <kbd>→</kbd> skip 5 s on the waveform</span><a href="guide/">What does each setting do?</a></p>
+  <p class="keys"><span><kbd>Space</kbd> play or pause</span><span><kbd>B</kbd> before / after</span><span><kbd>Ctrl</kbd> <kbd>Z</kbd> undo</span><span><kbd>←</kbd> <kbd>→</kbd> skip 5 s on the waveform</span><a href="guide/">What does each setting do?</a></p>
 </main>
 
 <footer class="foot">
@@ -255,7 +262,7 @@
     <p>Nowhere. The file is decoded and processed inside this browser tab, and the WAV is built on your machine.</p>
     <ul>
       <li>The page's security policy sets <code>connect-src 'none'</code>, so the browser itself refuses any upload, fetch or beacon, even if the code tried.</li>
-      <li>No analytics, cookies, ads or CDNs. Every file, the font included, comes from this site.</li>
+      <li>No analytics, cookies, ads or CDNs. Every file, the fonts included, comes from this site.</li>
       <li>Your settings and theme are saved in this browser's local storage and nowhere else.</li>
       <li>The microphone is only opened when you press Record, and it's released when you stop.</li>
     </ul>

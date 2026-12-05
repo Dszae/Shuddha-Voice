@@ -20,7 +20,9 @@ Shuddha (शुद्ध) is Nepali and Sanskrit for "pure", so Shuddha Voice me
 - Processing order: low cut filter, mains hum notches (auto-detected 50 or 60 Hz plus 7 harmonics), spectral noise reduction (noise profile from the quietest 10% of the file), EQ (Natural, Warm, Clear, Broadcast and Airy presets; Warmth 200 Hz, Clarity 3 kHz, Air 9 kHz, each ±6 dB), de-esser above 5 kHz, leveler (soft-knee compressor), loudness normalisation per ITU-R BS.1770 with a -1 dBFS limiter.
 - Defaults: noise reduction 70%, hum Auto, low cut 80 Hz, preset Natural, de-esser 40%, leveler 50%, loudness -14 LUFS.
 - Loudness targets: -14 LUFS for YouTube, Instagram Reels, TikTok and Facebook; -16 LUFS for podcasts (Apple Podcasts' recommendation); -23 LUFS for TV and broadcast (EBU R 128).
-- Privacy: processing happens in the browser tab and a Web Worker. No analytics, cookies, ads or third-party scripts. The one font, IBM Plex Sans, is served from the site itself. Settings are kept in the browser's localStorage.
+- Privacy: processing happens in the browser tab and a Web Worker. No analytics, cookies, ads or third-party scripts. The fonts, IBM Plex Sans and IBM Plex Mono, are served from the site itself. Settings are kept in the browser's localStorage.
+- Editing: settings changes can be undone and redone (Ctrl+Z, Ctrl+Shift+Z), processing shows its current stage and can be cancelled, and the original file is never changed.
+- Interface: dark graphite theme by default with a burnt orange accent, plus a light theme.
 - Works offline once the page has loaded. Needs a recent Chrome, Edge, Firefox or Safari with JavaScript.
 - Limits: removes steady noise and hum. It does not remove echo, music or other voices, and it can't repair clipped audio.
 

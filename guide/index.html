@@ -10,8 +10,7 @@
 <meta name="author" content="Dipesh Sapkota">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://dszae.github.io/Shuddha-Voice/guide/">
-<meta name="theme-color" content="#f2eee5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#17191b">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Shuddha Voice">
 <meta property="og:url" content="https://dszae.github.io/Shuddha-Voice/guide/">
@@ -68,7 +67,7 @@
       "supply": [{ "@type": "HowToSupply", "name": "An audio or video file with speech, or a microphone" }],
       "step": [
         { "@type": "HowToStep", "position": 1, "name": "Open a file or record one", "url": "https://dszae.github.io/Shuddha-Voice/guide/#step-open", "image": "https://dszae.github.io/Shuddha-Voice/img/drop.webp", "text": "Go to dszae.github.io/Shuddha-Voice and click Choose a file, drag an audio or video file onto the page, or press Record from mic." },
-        { "@type": "HowToStep", "position": 2, "name": "Let it clean", "url": "https://dszae.github.io/Shuddha-Voice/guide/#step-clean", "text": "Shuddha Voice cleans the whole file with the default settings straight away. The bar on the waveform shows progress." },
+        { "@type": "HowToStep", "position": 2, "name": "Let it clean", "url": "https://dszae.github.io/Shuddha-Voice/guide/#step-clean", "text": "Shuddha Voice cleans the whole file with the default settings straight away. The bar on the waveform shows which step it is on and how far along it is, and Cancel stops it." },
         { "@type": "HowToStep", "position": 3, "name": "Listen and compare", "url": "https://dszae.github.io/Shuddha-Voice/guide/#step-listen", "image": "https://dszae.github.io/Shuddha-Voice/img/editor.webp", "text": "Press Play or Space, then switch between Before and After (or press B) while it plays. Keep Match loudness on so the comparison is fair." },
         { "@type": "HowToStep", "position": 4, "name": "Adjust and download", "url": "https://dszae.github.io/Shuddha-Voice/guide/#step-download", "text": "Change any setting if needed, then press Download WAV to save a 48 kHz, 24-bit mono WAV named after your file with -clean on the end." }
       ]
@@ -151,20 +150,20 @@
             <p>On the <a href="../">Shuddha Voice page</a>, click <span class="ui">Choose a file</span> or drag a file anywhere onto the page. Audio files (WAV, MP3, M4A, AAC, OGG, FLAC) and video files (MP4, MOV, WEBM) both work. For a video, Shuddha Voice takes its sound track.</p>
             <p>No file yet? Press <span class="ui">Record from mic</span>, allow microphone access, talk, and press it again to stop. The recording opens straight away.</p>
             <figure>
-              <img src="../img/drop.webp" width="1695" height="724" alt="Shuddha Voice's start screen with a Choose a file button and a Record from mic button" loading="lazy" decoding="async">
+              <img src="../img/drop.webp" width="1659" height="614" alt="Shuddha Voice's start screen with a Choose a file button and a Record from mic button" loading="lazy" decoding="async">
               <figcaption>The start screen. You can drop a file anywhere on the page, not only on this box.</figcaption>
             </figure>
           </li>
           <li id="step-clean">
             <h3>Let it clean</h3>
-            <p>Shuddha Voice cleans the whole file with the default settings as soon as it opens. A small progress bar sits on the waveform while it works. Longer files take longer, and the first pass is the slowest because that's when noise reduction runs. Changing tone or loudness later is quicker.</p>
+            <p>Shuddha Voice cleans the whole file with the default settings as soon as it opens. A small progress bar sits on the waveform while it works and says which step it's on, with a <span class="ui">Cancel</span> button if you change your mind. Longer files take longer, and the first pass is the slowest because that's when noise reduction runs. Changing tone or loudness later is quicker.</p>
           </li>
           <li id="step-listen">
             <h3>Listen and compare</h3>
             <p>Press the play button or <kbd>Space</kbd>. While it plays, switch between <span class="ui">Before</span> and <span class="ui">After</span>, or press <kbd>B</kbd>. Click anywhere on the waveform to jump there.</p>
             <p>Leave <span class="ui">Match loudness</span> ticked. It plays the original at the same loudness as the cleaned version, because the louder of two clips always sounds better at first, even when it isn't.</p>
             <figure>
-              <img src="../img/editor.webp" width="1695" height="535" alt="Shuddha Voice's editor: a red cleaned waveform over a grey original, with play, Before and After buttons, and loudness meters" loading="lazy" decoding="async">
+              <img src="../img/editor.webp" width="1695" height="624" alt="Shuddha Voice's editor: a red cleaned waveform over a grey original, with play, Before and After buttons, and loudness meters" loading="lazy" decoding="async">
               <figcaption>Grey is the original, red is the result. The grey you can see between words is the noise that was taken out.</figcaption>
             </figure>
           </li>
@@ -179,7 +178,7 @@
         <h2 id="h-settings">What each setting does</h2>
         <p>The defaults suit most speech recorded indoors, so you may not need to touch anything. Your settings are remembered in this browser for next time, and <span class="ui">Reset everything to defaults</span> at the bottom of the Finish panel puts them back.</p>
         <figure>
-          <img src="../img/controls.webp" width="1698" height="823" alt="The three settings panels: Clean, Tone and Finish" loading="lazy" decoding="async">
+          <img src="../img/controls.webp" width="1698" height="765" alt="The three settings panels: Clean, Tone and Finish" loading="lazy" decoding="async">
           <figcaption>The settings, grouped in the order the sound goes through them.</figcaption>
         </figure>
 
@@ -274,6 +273,8 @@
           <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Skip back or forward 5 seconds (click the waveform first)</dd></div>
           <div><dt><kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd></dt><dd>Skip 1 second</dd></div>
           <div><dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>Jump to the start or the end</dd></div>
+          <div><dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>Undo the last settings change (<kbd>⌘</kbd> + <kbd>Z</kbd> on a Mac)</dd></div>
+          <div><dt><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd></dt><dd>Redo (<kbd>Ctrl</kbd> + <kbd>Y</kbd> also works)</dd></div>
         </dl>
       </section>
 
@@ -324,7 +325,7 @@
 <footer class="foot">
   <section class="privacy">
     <h2>Where your audio goes</h2>
-    <p>Nowhere. The file is decoded and processed inside your browser tab, and the WAV is built on your machine. No analytics, cookies, ads or CDNs, and the font is served from this site too. <a href="../#privacy">More on privacy</a>.</p>
+    <p>Nowhere. The file is decoded and processed inside your browser tab, and the WAV is built on your machine. No analytics, cookies, ads or CDNs, and the fonts are served from this site too. <a href="../#privacy">More on privacy</a>.</p>
   </section>
   <section id="maker" class="maker">
     <h2>Made by <a href="https://www.dipeshsapkota7.com.np/" target="_blank" rel="me noopener noreferrer">Dipesh Sapkota</a></h2>

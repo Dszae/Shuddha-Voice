@@ -4,8 +4,20 @@ All notable changes to Shuddha Voice are listed here. Dates are in YYYY-MM-DD.
 
 ## [Unreleased]
 
+### Added
+
+- Undo and redo for settings (buttons, Ctrl+Z, Ctrl+Shift+Z, Ctrl+Y)
+- Cancel button while processing; it goes back to the last finished result
+- The progress pill names the current step: analysing, low cut and hum, noise reduction, EQ and loudness
+- Time ruler under the waveform, file size in the file details, and export format next to Download
+- Errors show in a red notice that stays up longer
+
 ### Changed
 
+- New look: dark graphite by default with a burnt orange accent, a matching light theme, smaller corner radii and a denser layout
+- Orange playhead with a small head; the waveform is taller
+- IBM Plex Mono for timestamps, meters and values
+- Logo mark, favicon and social image recoloured
 - The interface uses IBM Plex Sans, served from the site (`fonts/`, SIL Open Font License)
 - Interface polish: 4px spacing grid, one accent colour, consistent corner radii and one easing curve
 - The guide no longer scrolls sideways on phones

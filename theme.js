@@ -3,7 +3,7 @@
   const root = document.documentElement;
   let saved = null;
   try { saved = localStorage.getItem('shuddha.theme'); } catch (e) { /* storage blocked */ }
-  root.dataset.theme = saved === 'light' || saved === 'dark' ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  root.dataset.theme = saved === 'light' ? 'light' : 'dark'; // dark graphite unless the visitor picked light
   addEventListener('DOMContentLoaded', () => {
     const btn = document.getElementById('theme');
     if (!btn) return;

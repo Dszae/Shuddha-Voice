@@ -322,9 +322,12 @@ if (typeof importScripts === 'function') {
       } else if (m.type === 'process') {
         if (!src) throw new Error('No audio loaded');
         const s = m.settings, hz = s.hum === 'auto' ? hum : (Number(s.hum) || 0), key = [s.lowcut, hz, s.noise].join();
-        const prog = p => self.postMessage({ type: 'progress', id: m.id, p: p * 0.85 });
-        if (cache.key !== key) cache = { key, y: stage1(src, sr, s, hz, prog) };
-        self.postMessage({ type: 'progress', id: m.id, p: 0.9 });
+        const prog = p => self.postMessage({ type: 'progress', id: m.id, p: p * 0.85, stage: 'noise' });
+        if (cache.key !== key) {
+          self.postMessage({ type: 'progress', id: m.id, p: 0, stage: 'filter' });
+          cache = { key, y: stage1(src, sr, s, hz, prog) };
+        }
+        self.postMessage({ type: 'progress', id: m.id, p: 0.9, stage: 'finish' });
         const out = stage2(cache.y, sr, s);
         self.postMessage({ type: 'done', id: m.id, out, hz, lufs: lufs(out, sr), peak: peakDb(out) }, [out.buffer]);
       }

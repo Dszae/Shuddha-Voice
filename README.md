@@ -27,8 +27,8 @@ It opens WAV, MP3, M4A, AAC, OGG and FLAC, plus MP4, MOV and WEBM video (it uses
 ## How to use it
 
 1. Open [dszae.github.io/Shuddha-Voice](https://dszae.github.io/Shuddha-Voice/) and drop a file anywhere on the page, or press **Record from mic**.
-2. It cleans the file with sensible defaults straight away. Press Space to play and B to flip between Before and After.
-3. Adjust if you want, then press **Download WAV**. The file is saved as `<your-file>-clean.wav`.
+2. It cleans the file with sensible defaults straight away. The progress pill on the waveform shows which step it is on and has a **Cancel** button. Press Space to play and B to flip between Before and After.
+3. Adjust if you want (Ctrl+Z and Ctrl+Shift+Z undo and redo settings), then press **Download WAV**. The file is saved as `<your-file>-clean.wav`; your original isn't touched.
 
 The [guide](https://dszae.github.io/Shuddha-Voice/guide/) explains every setting, gives starting points for common mics (phone, laptop, USB, lavalier) and covers recording tips.
 
@@ -41,7 +41,7 @@ The [guide](https://dszae.github.io/Shuddha-Voice/guide/) explains every setting
 
 ## Your audio stays on your computer
 
-Everything runs in the browser tab and a Web Worker. There's no server doing the processing, and the page's Content Security Policy sets `connect-src 'none'`, so the browser blocks every fetch, upload and beacon even if some code tried. No analytics, cookies, ads or CDNs, and the one font (IBM Plex Sans) is served from the site itself. Settings are kept in your browser's local storage. Once the page has loaded, it works offline.
+Everything runs in the browser tab and a Web Worker. There's no server doing the processing, and the page's Content Security Policy sets `connect-src 'none'`, so the browser blocks every fetch, upload and beacon even if some code tried. No analytics, cookies, ads or CDNs, and the fonts (IBM Plex Sans and IBM Plex Mono) are served from the site itself. Settings are kept in your browser's local storage. Once the page has loaded, it works offline.
 
 ## How it works
 
@@ -69,7 +69,7 @@ The rest is plain HTML, CSS and JavaScript with no build step and no dependencie
 | `dsp.js` | Web Worker with all the audio processing |
 | `dsp.test.js` | Self-check for the DSP |
 | `style.css`, `theme.js` | Styles (light and dark) and the theme switch |
-| `fonts/` | IBM Plex Sans (variable weight, Latin subset) and its SIL Open Font License |
+| `fonts/` | IBM Plex Sans (variable weight) and IBM Plex Mono (400, 500), Latin subsets, with their SIL Open Font License |
 | `1edc62b7e199b00b5f8c271a641c165b.txt` | IndexNow key, so the site can tell Bing and other IndexNow search engines about updates |
 | `_headers`, `vercel.json` | Security headers for Cloudflare Pages, Netlify or Vercel |
 
