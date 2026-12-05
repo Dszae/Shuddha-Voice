@@ -1,5 +1,6 @@
 'use strict';
 (() => {
+  if (window.self !== window.top) return;
   const $ = id => document.getElementById(id);
   const SR = 48000, MAX_SEC = 30 * 60, MAX_BYTES = 1024 ** 3, KEY = 'shuddha.settings.v1';
   const EXT = /\.(wav|mp3|m4a|aac|ogg|oga|opus|flac|webm|mp4|m4v|mov)$/i;
@@ -20,6 +21,7 @@
     const s = { ...DEFAULTS };
     if (!raw || typeof raw !== 'object') return s;
     for (const [k, [lo, hi]] of Object.entries(RANGES)) {
+      if (raw[k] === null || raw[k] === '') continue;
       const v = Number(raw[k]);
       if (Number.isFinite(v)) s[k] = Math.min(hi, Math.max(lo, v));
     }
@@ -46,7 +48,7 @@
 
   let ctx = null, orig = null, proc = null, procData = null, baseName = 'voice';
   let inStats = null, outStats = null, hum = 0;
-  let busy = false, dirty = false, jobId = 0, firstJob = 1, debounce = 0, skipLoaded = 0;
+  let busy = false, dirty = false, jobId = 0, firstJob = 1, loadSeq = 0, debounce = 0, skipLoaded = 0, lastDlUrl = '';
   let runningS = '', doneS = ''; // settings (as JSON) of the job in flight and of the result on screen
   let srcO = null, srcP = null, gO = null, gP = null, playing = false, t0 = 0, off = 0, before = false;
 
@@ -95,9 +97,9 @@
   form.addEventListener('submit', e => e.preventDefault());
   form.addEventListener('input', e => {
     const el = e.target;
-    if (!(el.name in S)) return;
+    if (!Object.hasOwn(S, el.name)) return;
     S[el.name] = el.type === 'range' ? +el.value : el.value;
-    if (el.name === 'preset') Object.assign(S, PRESETS[el.value]);
+    if (el.name === 'preset' && Object.hasOwn(PRESETS, el.value)) Object.assign(S, PRESETS[el.value]);
     else if (el.name in PRESETS.natural) S.preset = 'custom';
     S = sanitize(S);
     render();
@@ -205,7 +207,9 @@
     toast('Cancelled. Back to the last finished result.');
   });
   function closeFile() {
+    loadSeq++;
     stop();
+    if (lastDlUrl) { URL.revokeObjectURL(lastDlUrl); lastDlUrl = ''; }
     orig = proc = procData = inStats = outStats = null;
     doneS = '';
     setBusy(null);
@@ -221,18 +225,56 @@
   }
 
   /* ---------- loading ---------- */
+  async function sniff(blob) {
+    const buf = await blob.slice(0, 4096).arrayBuffer();
+    const u = new Uint8Array(buf);
+    if (u.length < 4) return 'That file is empty.';
+    const head = String.fromCharCode(...u.subarray(0, 16)).trimStart().toLowerCase();
+    if (head.startsWith('<!') || head.startsWith('<html') || head.startsWith('<svg') || head.startsWith('<?xml') || head.startsWith('<?php') ||
+        (u[0] === 0x4d && u[1] === 0x5a) || (u[0] === 0x7f && u[1] === 0x45 && u[2] === 0x4c && u[3] === 0x46) ||
+        (u[0] === 0x25 && u[1] === 0x50 && u[2] === 0x44 && u[3] === 0x46) || (u[0] === 0x50 && u[1] === 0x4b && u[2] === 0x03 && u[3] === 0x04)) {
+      return 'That doesn\'t look like an audio or video file.';
+    }
+    if (u[0] === 0x52 && u[1] === 0x49 && u[2] === 0x46 && u[3] === 0x46 && u.length >= 12 &&
+        u[8] === 0x57 && u[9] === 0x41 && u[10] === 0x56 && u[11] === 0x45) {
+      const dv = new DataView(buf);
+      let p = 12, rate = 0, bps = 0, seenFmt = false;
+      while (p + 8 <= u.length) {
+        const id = String.fromCharCode(u[p], u[p + 1], u[p + 2], u[p + 3]);
+        const sz = dv.getUint32(p + 4, true);
+        if (id === 'fmt ' && sz >= 16 && p + 8 + sz <= u.length) {
+          seenFmt = true;
+          rate = dv.getUint32(p + 12, true);
+          bps = dv.getUint32(p + 16, true);
+        } else if (id === 'data') {
+          if (bps > 0 && sz / bps > MAX_SEC) return 'That\'s longer than 30 minutes. Split it into parts first.';
+          break;
+        }
+        p += 8 + sz + (sz & 1);
+      }
+      if (seenFmt && (rate === 0 || bps === 0)) return 'Couldn\'t read any audio from that file. Try a WAV or MP3 export.';
+    }
+    return '';
+  }
+
   async function load(blob, name) {
     if (!blob.size) return toast('That file is empty.', true);
     if (blob.size > MAX_BYTES) return toast('That file is over 1 GB. Export just the audio from your editor and try again.', true);
     if (name && !EXT.test(name) && !/^(audio|video)\//.test(blob.type)) return toast('That doesn\'t look like an audio or video file.', true);
+    const seq = ++loadSeq;
+    const bad = await sniff(blob);
+    if (seq !== loadSeq) return;
+    if (bad) return toast(bad, true);
     stop();
     toast('Reading the file…');
     let decoded;
     try {
       decoded = await audio().decodeAudioData(await blob.arrayBuffer());
     } catch (e) {
+      if (seq !== loadSeq) return;
       return toast('Couldn\'t read any audio from that file. Try a WAV or MP3 export.', true);
     }
+    if (seq !== loadSeq) return; // a newer file was chosen while decoding
     if (!decoded.length) return toast('That file has no audio in it.', true);
     if (decoded.duration > MAX_SEC) return toast('That\'s longer than 30 minutes. Split it into parts first.', true);
 
@@ -248,7 +290,7 @@
     hum = 0; off = 0; firstJob = jobId + 1; dirty = false; doneS = '';
     worker.postMessage({ type: 'load', samples: mono, sr: SR }, [mono.buffer]);
 
-    baseName = (name || 'recording').replace(/\.[^.]+$/, '').replace(/[^\w\-. ()]+/g, '_').slice(0, 80) || 'voice';
+    baseName = (name || 'recording').replace(/\.[^.]+$/, '').replace(/[^\w\-. ()]+/g, '_').replace(/\.{2,}/g, '_').replace(/^\.+/, '').slice(0, 80) || 'voice';
     const size = blob.size < 1e6 ? `${Math.max(1, Math.round(blob.size / 1e3))} KB` : `${(blob.size / 1e6).toFixed(1)} MB`;
     $('fname').textContent = name || 'Recording';
     $('fname').title = name || '';
@@ -292,14 +334,19 @@
       return toast('Microphone access was blocked. Allow it in the address bar and try again.', true);
     }
     const chunks = [], started = Date.now();
-    rec = new MediaRecorder(stream);
+    try {
+      rec = new MediaRecorder(stream);
+    } catch (e) {
+      stream.getTracks().forEach(t => t.stop());
+      return toast('Could not start the microphone recorder.', true);
+    }
     rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
     rec.onstop = () => {
       stream.getTracks().forEach(t => t.stop());
       clearInterval(recTimer);
       $('rec').classList.remove('recording');
       $('recLabel').textContent = 'Record from mic';
-      const type = rec.mimeType;
+      const type = rec.mimeType || 'audio/webm';
       rec = null;
       load(new Blob(chunks, { type }), `recording-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}`);
     };
@@ -494,18 +541,22 @@
     v.setUint32(24, SR, true); v.setUint32(28, SR * 3, true); v.setUint16(32, 3, true); v.setUint16(34, 24, true);
     str(36, 'data'); v.setUint32(40, n * 3, true);
     for (let i = 0, o = 44; i < n; i++, o += 3) {
-      const s = Math.round(Math.max(-1, Math.min(1, x[i])) * 8388607);
+      const val = Number.isFinite(x[i]) ? x[i] : 0;
+      const s = Math.round(Math.max(-1, Math.min(1, val)) * 8388607);
       u[o] = s & 255; u[o + 1] = (s >> 8) & 255; u[o + 2] = (s >> 16) & 255;
     }
     return new Blob([buf], { type: 'audio/wav' });
   }
   $('dl').addEventListener('click', () => {
     if (!procData) return;
+    if (lastDlUrl) URL.revokeObjectURL(lastDlUrl);
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(wav(procData));
+    const url = URL.createObjectURL(wav(procData));
+    lastDlUrl = url;
+    a.href = url;
     a.download = `${baseName}-clean.wav`;
     a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    setTimeout(() => { if (lastDlUrl === url) { URL.revokeObjectURL(url); lastDlUrl = ''; } }, 5000);
   });
 
   document.addEventListener('themechange', draw); // theme.js owns the toggle; the canvas just repaints

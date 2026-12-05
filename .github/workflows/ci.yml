@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run DSP self-check
+        run: node dsp.test.js
+      - name: Security & config checks
+        run: |
+          node <<'EOF'
+          const fs = require('fs'), assert = require('assert');
+          JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
+          for (const f of ['app.js', 'dsp.js', 'theme.js']) {
+            const s = fs.readFileSync(f, 'utf8');
+            assert(!/\b(innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval)\b|\bnew\s+Function\b/.test(s), 'Unsafe sink in ' + f);
+          }
+          for (const h of ['index.html', 'guide/index.html']) {
+            const s = fs.readFileSync(h, 'utf8');
+            assert(s.includes("connect-src 'none'") && s.includes("require-trusted-types-for 'script'"), 'Missing CSP in ' + h);
+          }
+          console.log('security checks ok');
+          EOF

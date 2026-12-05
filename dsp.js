@@ -315,12 +315,15 @@ if (typeof importScripts === 'function') {
   let src = null, sr = 48000, hum = 0, cache = { key: '', y: null };
   self.onmessage = ({ data: m }) => {
     try {
+      if (!m || typeof m !== 'object') throw new Error('Invalid message');
       if (m.type === 'load') {
+        if (!(m.samples instanceof Float32Array) || !Number.isFinite(m.sr) || m.sr <= 0) throw new Error('Invalid audio buffer');
         src = m.samples; sr = m.sr; cache = { key: '', y: null };
         hum = detectHum(src, sr);
         self.postMessage({ type: 'loaded', hum, lufs: lufs(src, sr), peak: peakDb(src) });
       } else if (m.type === 'process') {
         if (!src) throw new Error('No audio loaded');
+        if (!m.settings || typeof m.settings !== 'object') throw new Error('Invalid settings');
         const s = m.settings, hz = s.hum === 'auto' ? hum : (Number(s.hum) || 0), key = [s.lowcut, hz, s.noise].join();
         const prog = p => self.postMessage({ type: 'progress', id: m.id, p: p * 0.85, stage: 'noise' });
         if (cache.key !== key) {

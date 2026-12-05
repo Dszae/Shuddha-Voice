@@ -1,6 +1,10 @@
 // Runs before first paint so the page never flashes the wrong theme, then wires the toggle button.
 (() => {
   const root = document.documentElement;
+  if (window.self !== window.top) {
+    root.hidden = true;
+    return;
+  }
   let saved = null;
   try { saved = localStorage.getItem('shuddha.theme'); } catch (e) { /* storage blocked */ }
   root.dataset.theme = saved === 'light' ? 'light' : 'dark'; // dark graphite unless the visitor picked light
