@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types shuddha">
+<meta name="referrer" content="no-referrer">
+<title>Shuddha Voice: free voice cleanup and noise removal in your browser</title>
+<meta name="description" content="Remove background noise, hum and harsh S sounds from voice recordings and set loudness for YouTube or podcasts. Free, runs in your browser, nothing uploaded.">
+<meta name="author" content="Dipesh Sapkota">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://dszae.github.io/Shuddha-Voice/">
+<meta name="theme-color" content="#f2eee5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shuddha Voice">
+<meta property="og:url" content="https://dszae.github.io/Shuddha-Voice/">
+<meta property="og:title" content="Shuddha Voice: free voice cleanup in your browser">
+<meta property="og:description" content="Noise, hum, harsh S sounds, uneven levels and loudness, fixed in one pass. Runs on your computer; the page isn't allowed to upload anything.">
+<meta property="og:image" content="https://dszae.github.io/Shuddha-Voice/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shuddha Voice: a waveform before and after voice cleanup">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@DszAe18">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script src="app.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://dszae.github.io/Shuddha-Voice/#website",
+      "url": "https://dszae.github.io/Shuddha-Voice/",
+      "name": "Shuddha Voice",
+      "alternateName": ["Shuddha", "Suddha Voice", "Shudha Voice", "Sudhha Voice", "Suddha", "Shuddha voice cleanup"],
+      "inLanguage": "en",
+      "publisher": { "@id": "https://www.dipeshsapkota7.com.np/#author" }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://dszae.github.io/Shuddha-Voice/#app",
+      "name": "Shuddha Voice",
+      "alternateName": ["Shuddha", "Suddha Voice", "Shudha Voice", "Sudhha Voice"],
+      "url": "https://dszae.github.io/Shuddha-Voice/",
+      "description": "Free voice cleanup that runs in the web browser. Removes background noise and 50/60 Hz mains hum, softens harsh S sounds, evens out levels, normalises loudness to -14, -16 or -23 LUFS and exports a 48 kHz 24-bit WAV. Audio is never uploaded.",
+      "applicationCategory": "MultimediaApplication",
+      "applicationSubCategory": "Audio cleanup",
+      "operatingSystem": "Any (runs in a web browser)",
+      "browserRequirements": "Requires JavaScript and the Web Audio API",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Background noise reduction",
+        "Automatic 50 Hz and 60 Hz hum removal",
+        "Low cut filter",
+        "Voice EQ presets: Natural, Warm, Clear, Broadcast, Airy",
+        "De-esser",
+        "Leveler (compressor)",
+        "Loudness normalisation to -14, -16 or -23 LUFS with a -1 dBFS limiter",
+        "Before and after comparison at matched loudness",
+        "Microphone recording",
+        "48 kHz 24-bit WAV export",
+        "Works on audio and video files: WAV, MP3, M4A, AAC, OGG, FLAC, MP4, MOV, WEBM"
+      ],
+      "screenshot": "https://dszae.github.io/Shuddha-Voice/img/editor.webp",
+      "image": "https://dszae.github.io/Shuddha-Voice/og.png",
+      "datePublished": "2026-12-05",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://dszae.github.io/Shuddha-Voice/#website" },
+      "author": { "@id": "https://www.dipeshsapkota7.com.np/#author" },
+      "creator": { "@id": "https://www.dipeshsapkota7.com.np/#author" },
+      "license": "https://opensource.org/licenses/MIT",
+      "sameAs": ["https://github.com/Dszae/Shuddha-Voice"]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://github.com/Dszae/Shuddha-Voice#code",
+      "name": "Shuddha Voice",
+      "description": "Source code of Shuddha Voice, a browser-based voice cleanup tool written in plain HTML, CSS and JavaScript with no dependencies.",
+      "codeRepository": "https://github.com/Dszae/Shuddha-Voice",
+      "programmingLanguage": ["JavaScript", "HTML", "CSS"],
+      "runtimePlatform": "Web browser",
+      "license": "https://opensource.org/licenses/MIT",
+      "targetProduct": { "@id": "https://dszae.github.io/Shuddha-Voice/#app" },
+      "author": { "@id": "https://www.dipeshsapkota7.com.np/#author" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.dipeshsapkota7.com.np/#author",
+      "name": "Dipesh Sapkota",
+      "alternateName": ["dszae", "dsz.ae"],
+      "url": "https://www.dipeshsapkota7.com.np/",
+      "image": "https://www.dipeshsapkota7.com.np/dipesh-sapkota-portrait.jpg",
+      "jobTitle": "Computer Engineering Student",
+      "affiliation": { "@type": "CollegeOrUniversity", "name": "IOE Thapathali Campus, Tribhuvan University" },
+      "homeLocation": { "@type": "Place", "name": "Kathmandu, Nepal" },
+      "identifier": "https://orcid.org/0009-0001-7595-5114",
+      "sameAs": [
+        "https://github.com/dszae",
+        "https://linkedin.com/in/dipeshsapkota7",
+        "https://youtube.com/@dszae",
+        "https://instagram.com/dsz.ae",
+        "https://x.com/DszAe18",
+        "https://facebook.com/dsz.ae",
+        "https://orcid.org/0009-0001-7595-5114",
+        "https://www.wikidata.org/wiki/Q141595522",
+        "https://dev.to/dszae",
+        "https://hashnode.com/@dipeshsapkota7",
+        "https://huggingface.co/dszae"
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the editor</a>
+
+<header class="top">
+  <a class="brand" href="./">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h3l2-7 3 14 2-10 2 6 2-3h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="word">Shuddha Voice</span>
+  </a>
+  <p class="tag">Voice cleanup that stays on your computer</p>
+  <nav class="top-nav" aria-label="Site">
+    <a class="keep" href="guide/">Guide</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#maker">About</a>
+    <button id="theme" class="icon-btn" type="button" aria-label="Switch theme">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="stage" aria-label="Audio">
+    <div id="drop" class="drop">
+      <h1>Clean up a voice recording</h1>
+      <p class="lede">Shuddha Voice is a free voice cleanup tool that runs in your browser. Drop an audio or video file anywhere on this page: it takes out background noise and mains hum, softens harsh S sounds, evens out the level and hands you back a 48&nbsp;kHz WAV.</p>
+      <div class="drop-actions">
+        <button id="pick" class="btn primary" type="button">Choose a file</button>
+        <button id="rec" class="btn" type="button"><span class="dot" aria-hidden="true"></span><span id="recLabel">Record from mic</span></button>
+      </div>
+      <p class="fine">WAV, MP3, M4A, AAC, OGG, FLAC, MP4, MOV, WEBM. Up to 30 minutes and 1&nbsp;GB. First time here? <a href="guide/">Read the two-minute guide</a>.</p>
+      <input id="file" type="file" accept="audio/*,video/*,.wav,.mp3,.m4a,.aac,.ogg,.opus,.flac,.webm,.mp4,.m4v,.mov" hidden>
+    </div>
+
+    <div id="editor" class="editor" hidden>
+      <div class="editor-head">
+        <div class="file">
+          <h2 id="fname">recording</h2>
+          <p id="finfo" class="muted"></p>
+        </div>
+        <div class="head-actions">
+          <button id="another" class="btn ghost" type="button">Open another</button>
+          <button id="dl" class="btn primary" type="button" disabled>Download WAV</button>
+        </div>
+      </div>
+
+      <div id="wavebox" class="wavebox" role="slider" tabindex="0" aria-label="Playback position" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00">
+        <canvas id="wave"></canvas>
+        <div id="cursor" class="cursor" aria-hidden="true"></div>
+        <div id="busy" class="busy" hidden><span class="bar"><span id="bar"></span></span><span id="busyText">Cleaning</span></div>
+        <div class="legend" aria-hidden="true"><span class="k-before">Before</span><span class="k-after">After</span></div>
+      </div>
+
+      <div class="transport">
+        <button id="play" class="play" type="button" aria-label="Play">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+        </button>
+        <span id="time" class="time">0:00.0</span>
+        <div class="ab" role="group" aria-label="Compare before and after">
+          <button id="before" type="button" aria-pressed="false">Before</button>
+          <button id="after" type="button" aria-pressed="true">After</button>
+        </div>
+        <label class="check"><input id="match" type="checkbox" checked> Match loudness</label>
+        <dl class="meters">
+          <div><dt>In</dt><dd id="mIn">–</dd></div>
+          <div><dt>Out</dt><dd id="mOut">–</dd></div>
+          <div><dt>Peak</dt><dd id="mPeak">–</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <form id="controls" class="controls" aria-label="Cleanup settings">
+    <section class="panel">
+      <h2>Clean</h2>
+      <p class="sub">Take out what shouldn't be there.</p>
+      <div class="row"><label for="noise">Noise reduction</label><output for="noise"></output><input id="noise" name="noise" type="range" min="0" max="100" step="1"></div>
+      <fieldset class="row">
+        <legend>Mains hum</legend>
+        <div class="seg">
+          <label><input type="radio" name="hum" value="auto"><span>Auto</span></label>
+          <label><input type="radio" name="hum" value="50"><span>50 Hz</span></label>
+          <label><input type="radio" name="hum" value="60"><span>60 Hz</span></label>
+          <label><input type="radio" name="hum" value="off"><span>Off</span></label>
+        </div>
+        <p id="humNote" class="note">Nepal, India, Europe: 50 Hz. US, Canada: 60 Hz.</p>
+      </fieldset>
+      <div class="row"><label for="lowcut">Low cut</label><output for="lowcut"></output><input id="lowcut" name="lowcut" type="range" min="0" max="200" step="5"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Tone</h2>
+      <p class="sub">Pick a starting point, then adjust.</p>
+      <fieldset class="row">
+        <legend>Preset</legend>
+        <div class="chips">
+          <label><input type="radio" name="preset" value="natural"><span>Natural</span></label>
+          <label><input type="radio" name="preset" value="warm"><span>Warm</span></label>
+          <label><input type="radio" name="preset" value="clear"><span>Clear</span></label>
+          <label><input type="radio" name="preset" value="broadcast"><span>Broadcast</span></label>
+          <label><input type="radio" name="preset" value="airy"><span>Airy</span></label>
+        </div>
+      </fieldset>
+      <div class="row"><label for="warmth">Warmth <small>200 Hz</small></label><output for="warmth"></output><input id="warmth" name="warmth" type="range" min="-6" max="6" step="0.5"></div>
+      <div class="row"><label for="clarity">Clarity <small>3 kHz</small></label><output for="clarity"></output><input id="clarity" name="clarity" type="range" min="-6" max="6" step="0.5"></div>
+      <div class="row"><label for="air">Air <small>9 kHz</small></label><output for="air"></output><input id="air" name="air" type="range" min="-6" max="6" step="0.5"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Finish</h2>
+      <p class="sub">Even it out and set the level.</p>
+      <div class="row"><label for="deess">De-esser</label><output for="deess"></output><input id="deess" name="deess" type="range" min="0" max="100" step="1"></div>
+      <div class="row"><label for="leveler">Leveler</label><output for="leveler"></output><input id="leveler" name="leveler" type="range" min="0" max="100" step="1"></div>
+      <fieldset class="row">
+        <legend>Loudness</legend>
+        <div class="chips stack">
+          <label><input type="radio" name="target" value="-14"><span>−14 LUFS <small>YouTube, Reels, TikTok</small></span></label>
+          <label><input type="radio" name="target" value="-16"><span>−16 LUFS <small>Podcasts</small></span></label>
+          <label><input type="radio" name="target" value="-23"><span>−23 LUFS <small>TV and broadcast</small></span></label>
+          <label><input type="radio" name="target" value="0"><span>Leave as is</span></label>
+        </div>
+      </fieldset>
+      <button id="reset" class="link" type="button">Reset everything to defaults</button>
+    </section>
+  </form>
+
+  <p class="keys"><span><kbd>Space</kbd> play or pause</span><span><kbd>B</kbd> before / after</span><span><kbd>←</kbd> <kbd>→</kbd> skip 5 s on the waveform</span><a href="guide/">What does each setting do?</a></p>
+</main>
+
+<footer class="foot">
+  <section id="privacy" class="privacy">
+    <h2>Where your audio goes</h2>
+    <p>Nowhere. The file is decoded and processed inside this browser tab, and the WAV is built on your machine.</p>
+    <ul>
+      <li>The page's security policy sets <code>connect-src 'none'</code>, so the browser itself refuses any upload, fetch or beacon, even if the code tried.</li>
+      <li>No analytics, cookies, ads, CDNs or web fonts. Every file comes from this site.</li>
+      <li>Your settings and theme are saved in this browser's local storage and nowhere else.</li>
+      <li>The microphone is only opened when you press Record, and it's released when you stop.</li>
+    </ul>
+  </section>
+  <section id="maker" class="maker">
+    <h2>Made by <a href="https://www.dipeshsapkota7.com.np/" target="_blank" rel="me noopener noreferrer">Dipesh Sapkota</a></h2>
+    <p>Computer engineering student at IOE Thapathali Campus.</p>
+    <p>Shuddha (<span lang="ne">शुद्ध</span>) is Nepali and Sanskrit for “pure”, so the name means pure voice. You'll also see it spelled Suddha or Shudha.</p>
+    <p>The code is open source under the MIT license: <a href="https://github.com/Dszae/Shuddha-Voice" target="_blank" rel="noopener noreferrer">Shuddha Voice on GitHub</a>.</p>
+    <ul class="socials">
+      <li><a href="https://www.dipeshsapkota7.com.np/" target="_blank" rel="me noopener noreferrer" title="Website"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.8 12h18.4M12 2.8c2.5 2.5 3.8 5.6 3.8 9.2s-1.3 6.7-3.8 9.2c-2.5-2.5-3.8-5.6-3.8-9.2S9.5 5.3 12 2.8z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="sr">Website</span></a></li>
+      <li><a href="https://github.com/dszae" target="_blank" rel="me noopener noreferrer" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg><span class="sr">GitHub</span></a></li>
+      <li><a href="https://linkedin.com/in/dipeshsapkota7" target="_blank" rel="me noopener noreferrer" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="sr">LinkedIn</span></a></li>
+      <li><a href="https://youtube.com/@dszae" target="_blank" rel="me noopener noreferrer" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.87.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg><span class="sr">YouTube</span></a></li>
+      <li><a href="https://instagram.com/dsz.ae" target="_blank" rel="me noopener noreferrer" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/></svg><span class="sr">Instagram</span></a></li>
+      <li><a href="https://x.com/DszAe18" target="_blank" rel="me noopener noreferrer" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.59l5.24 6.93zm-1.29 19.5h2.04L6.49 3.24H4.3z"/></svg><span class="sr">X</span></a></li>
+      <li><a href="https://facebook.com/dsz.ae" target="_blank" rel="me noopener noreferrer" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.1 23.69v-7.98H6.63v-3.67H9.1v-1.58c0-4.09 1.85-5.98 5.86-5.98.4 0 .96.04 1.47.1.38.04.76.11 1.14.2v3.32a8.6 8.6 0 0 0-1.39-.04c-.7 0-1.26.1-1.67.31-.29.15-.53.36-.68.62-.26.42-.38 1-.38 1.75v1.3h3.92l-.39 2.1-.29 1.57h-3.24v8.24C19.4 23.24 24 18.18 24 12.04 24 5.42 18.63.04 12 .04S0 5.42 0 12.04c0 5.63 3.87 10.35 9.1 11.65z"/></svg><span class="sr">Facebook</span></a></li>
+    </ul>
+  </section>
+  <p class="copy">© 2026 Dipesh Sapkota · <a href="guide/">Guide</a> · <a href="https://github.com/Dszae/Shuddha-Voice" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="llms.txt">llms.txt</a></p>
+</footer>
+
+<div id="veil" class="veil" hidden><p>Drop it anywhere</p></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

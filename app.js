@@ -1,0 +1,422 @@
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const SR = 48000, MAX_SEC = 30 * 60, MAX_BYTES = 1024 ** 3, KEY = 'shuddha.settings.v1';
+  const EXT = /\.(wav|mp3|m4a|aac|ogg|oga|opus|flac|webm|mp4|m4v|mov)$/i;
+
+  const PRESETS = {
+    natural: { lowcut: 80, warmth: 0, clarity: 0, air: 0 },
+    warm: { lowcut: 70, warmth: 3, clarity: -1, air: -1 },
+    clear: { lowcut: 100, warmth: -1, clarity: 3, air: 2 },
+    broadcast: { lowcut: 75, warmth: 2.5, clarity: 2, air: 1.5 },
+    airy: { lowcut: 110, warmth: -1.5, clarity: 1.5, air: 4 },
+  };
+  const DEFAULTS = { noise: 70, hum: 'auto', deess: 40, leveler: 50, target: '-14', preset: 'natural', ...PRESETS.natural };
+  const RANGES = { noise: [0, 100], lowcut: [0, 200], deess: [0, 100], leveler: [0, 100], warmth: [-6, 6], clarity: [-6, 6], air: [-6, 6] };
+  const CHOICES = { hum: ['auto', '50', '60', 'off'], target: ['-14', '-16', '-23', '0'], preset: [...Object.keys(PRESETS), 'custom'] };
+
+  // Anything read back from storage is untrusted: keep only known keys, clamp numbers, whitelist choices.
+  function sanitize(raw) {
+    const s = { ...DEFAULTS };
+    if (!raw || typeof raw !== 'object') return s;
+    for (const [k, [lo, hi]] of Object.entries(RANGES)) {
+      const v = Number(raw[k]);
+      if (Number.isFinite(v)) s[k] = Math.min(hi, Math.max(lo, v));
+    }
+    for (const [k, list] of Object.entries(CHOICES)) if (list.includes(String(raw[k]))) s[k] = String(raw[k]);
+    return s;
+  }
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode or full */ } },
+  };
+  let S;
+  try { S = sanitize(JSON.parse(store.get(KEY))); } catch (e) { S = sanitize(null); }
+
+  // The worker URL is the only script URL this page ever builds; Trusted Types enforces that.
+  const policy = window.trustedTypes && trustedTypes.createPolicy('shuddha', {
+    createScriptURL: u => { if (u !== 'dsp.js') throw new TypeError('Blocked script URL'); return u; },
+  });
+  const worker = new Worker(policy ? policy.createScriptURL('dsp.js') : 'dsp.js');
+
+  let ctx = null, orig = null, proc = null, procData = null, baseName = 'voice';
+  let inStats = null, outStats = null, hum = 0;
+  let busy = false, dirty = false, jobId = 0, firstJob = 1, debounce = 0;
+  let srcO = null, srcP = null, gO = null, gP = null, playing = false, t0 = 0, off = 0, before = false;
+
+  const audio = () => ctx || (ctx = new AudioContext({ sampleRate: SR }));
+  const dur = () => (orig ? orig.duration : 0);
+  const pos = () => Math.min(dur(), playing ? off + audio().currentTime - t0 : off);
+  const clock = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
+  const dbText = (v, unit) => (Number.isFinite(v) ? `${v.toFixed(1)} ${unit}` : '–');
+
+  let toastTimer = 0;
+  function toast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 5000);
+  }
+
+  /* ---------- settings UI ---------- */
+  const form = $('controls');
+  function fmt(k, v) {
+    if (k === 'lowcut') return v ? `${v} Hz` : 'Off';
+    if (RANGES[k][0] < 0) return `${v > 0 ? '+' : ''}${v} dB`;
+    return v ? `${v}%` : 'Off';
+  }
+  function paint(el) {
+    const min = +el.min, max = +el.max, pct = v => ((v - min) / (max - min)) * 100;
+    const zero = min < 0 ? pct(0) : 0, p = pct(+el.value);
+    el.style.setProperty('--from', `${Math.min(zero, p)}%`);
+    el.style.setProperty('--to', `${Math.max(zero, p)}%`);
+    form.querySelector(`output[for="${el.id}"]`).textContent = fmt(el.name, +el.value);
+  }
+  function render() {
+    for (const el of form.querySelectorAll('input[type="range"]')) { el.value = S[el.name]; paint(el); }
+    for (const el of form.querySelectorAll('input[type="radio"]')) el.checked = String(S[el.name]) === el.value;
+    humNote();
+  }
+  function humNote() {
+    const n = $('humNote');
+    if (!inStats) n.textContent = 'Nepal, India, Europe: 50 Hz. US, Canada: 60 Hz.';
+    else if (S.hum === 'off') n.textContent = 'Hum removal is off.';
+    else if (S.hum !== 'auto') n.textContent = `Notching ${S.hum} Hz and its harmonics.`;
+    else n.textContent = hum ? `Found ${hum} Hz hum. Removing it and its harmonics.` : 'No mains hum found in this file.';
+  }
+  form.addEventListener('submit', e => e.preventDefault());
+  form.addEventListener('input', e => {
+    const el = e.target;
+    if (!(el.name in S)) return;
+    S[el.name] = el.type === 'range' ? +el.value : el.value;
+    if (el.name === 'preset') Object.assign(S, PRESETS[el.value]);
+    else if (el.name in PRESETS.natural) S.preset = 'custom';
+    S = sanitize(S);
+    render();
+    store.set(KEY, JSON.stringify(S));
+    schedule();
+  });
+  $('reset').addEventListener('click', () => {
+    S = sanitize(null);
+    render();
+    store.set(KEY, JSON.stringify(S));
+    schedule();
+    toast('Settings reset to defaults.');
+  });
+
+  /* ---------- processing ---------- */
+  function setBusy(p) {
+    $('busy').hidden = p === null;
+    if (p !== null) {
+      $('bar').style.transform = `scaleX(${p})`;
+      $('busyText').textContent = `Cleaning ${Math.round(p * 100)}%`;
+    }
+    $('dl').disabled = p !== null || !procData;
+  }
+  function schedule() {
+    if (!orig) return;
+    clearTimeout(debounce);
+    debounce = setTimeout(run, 200);
+  }
+  function run() {
+    if (busy) { dirty = true; return; }
+    busy = true; dirty = false;
+    setBusy(0);
+    worker.postMessage({ type: 'process', id: ++jobId, settings: { ...S, target: Number(S.target) } });
+  }
+  worker.onmessage = ({ data: m }) => {
+    if (m.type === 'loaded') {
+      inStats = m; hum = m.hum;
+      humNote(); meters(); run();
+    } else if (m.type === 'progress') {
+      if (m.id >= firstJob) setBusy(m.p);
+    } else if (m.type === 'done' || m.type === 'error') {
+      busy = false;
+      if (m.id < firstJob) { if (dirty) run(); return; } // result for a previous file; 'loaded' starts the new job
+      if (m.type === 'error') { setBusy(null); toast(`Processing failed: ${m.message}`); return; }
+      procData = m.out; outStats = m;
+      proc = audio().createBuffer(1, procData.length, SR);
+      proc.copyToChannel(procData, 0);
+      setBusy(null); meters(); peaksFor(); draw();
+      if (playing) play(pos());
+      if (dirty) run();
+    }
+  };
+  worker.onerror = () => { busy = false; setBusy(null); toast('The audio engine stopped. Reload the page and try again.'); };
+
+  function meters() {
+    $('mIn').textContent = inStats ? dbText(inStats.lufs, 'LUFS') : '–';
+    $('mOut').textContent = outStats ? dbText(outStats.lufs, 'LUFS') : '–';
+    $('mPeak').textContent = outStats ? dbText(outStats.peak, 'dB') : '–';
+    mix();
+  }
+
+  /* ---------- loading ---------- */
+  async function load(blob, name) {
+    if (!blob.size) return toast('That file is empty.');
+    if (blob.size > MAX_BYTES) return toast('That file is over 1 GB. Export just the audio from your editor and try again.');
+    if (name && !EXT.test(name) && !/^(audio|video)\//.test(blob.type)) return toast('That doesn\'t look like an audio or video file.');
+    stop();
+    toast('Reading the file…');
+    let decoded;
+    try {
+      decoded = await audio().decodeAudioData(await blob.arrayBuffer());
+    } catch (e) {
+      return toast('Couldn\'t read any audio from that file. Try a WAV or MP3 export.');
+    }
+    if (!decoded.length) return toast('That file has no audio in it.');
+    if (decoded.duration > MAX_SEC) return toast('That\'s longer than 30 minutes. Split it into parts first.');
+
+    // Voice tool: work in mono. Average the channels.
+    const n = decoded.length, mono = new Float32Array(n), ch = decoded.numberOfChannels;
+    for (let c = 0; c < ch; c++) {
+      const d = decoded.getChannelData(c);
+      for (let i = 0; i < n; i++) mono[i] += d[i] / ch;
+    }
+    orig = audio().createBuffer(1, n, SR);
+    orig.copyToChannel(mono, 0);
+    proc = procData = inStats = outStats = null;
+    hum = 0; off = 0; firstJob = jobId + 1; dirty = false;
+    worker.postMessage({ type: 'load', samples: mono, sr: SR }, [mono.buffer]);
+
+    baseName = (name || 'recording').replace(/\.[^.]+$/, '').replace(/[^\w\-. ()]+/g, '_').slice(0, 80) || 'voice';
+    $('fname').textContent = name || 'Recording';
+    $('fname').title = name || '';
+    $('finfo').textContent = `${clock(decoded.duration).replace(/\.\d$/, '')} · ${ch > 1 ? `${ch} ch → mono` : 'mono'} · 48 kHz`;
+    $('drop').hidden = true;
+    $('editor').hidden = false;
+    $('toast').classList.remove('show');
+    $('wavebox').setAttribute('aria-valuemax', Math.floor(dur()));
+    meters(); humNote(); setBusy(0); peaksFor(); draw(); tick();
+  }
+
+  $('pick').addEventListener('click', () => $('file').click());
+  $('another').addEventListener('click', () => $('file').click());
+  $('file').addEventListener('change', e => {
+    const f = e.target.files[0];
+    e.target.value = '';
+    if (f) load(f, f.name);
+  });
+
+  let dragDepth = 0;
+  addEventListener('dragenter', e => { if (e.dataTransfer.types.includes('Files')) { dragDepth++; $('veil').hidden = false; } });
+  addEventListener('dragleave', () => { if (--dragDepth <= 0) { dragDepth = 0; $('veil').hidden = true; } });
+  addEventListener('dragover', e => e.preventDefault());
+  addEventListener('drop', e => {
+    e.preventDefault();
+    dragDepth = 0; $('veil').hidden = true;
+    const f = e.dataTransfer.files[0];
+    if (f) load(f, f.name);
+  });
+
+  /* ---------- recording ---------- */
+  let rec = null, recTimer = 0;
+  $('rec').addEventListener('click', async () => {
+    if (rec) { rec.stop(); return; }
+    if (!navigator.mediaDevices || !window.MediaRecorder) return toast('This browser can\'t record audio.');
+    let stream;
+    try {
+      // Raw input: the browser's own noise suppression would fight ours.
+      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    } catch (e) {
+      return toast('Microphone access was blocked. Allow it in the address bar and try again.');
+    }
+    const chunks = [], started = Date.now();
+    rec = new MediaRecorder(stream);
+    rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      clearInterval(recTimer);
+      $('rec').classList.remove('recording');
+      $('recLabel').textContent = 'Record from mic';
+      const type = rec.mimeType;
+      rec = null;
+      load(new Blob(chunks, { type }), `recording-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}`);
+    };
+    rec.start(1000);
+    $('rec').classList.add('recording');
+    const update = () => {
+      const t = (Date.now() - started) / 1000;
+      $('recLabel').textContent = `Stop · ${clock(t).replace(/\.\d$/, '')}`;
+      if (t >= MAX_SEC && rec) rec.stop();
+    };
+    update();
+    recTimer = setInterval(update, 250);
+  });
+
+  /* ---------- playback ---------- */
+  function stopSources() {
+    for (const s of [srcO, srcP]) if (s) { s.onended = null; try { s.stop(); } catch (e) { /* not started */ } s.disconnect(); }
+    srcO = srcP = null;
+  }
+  function matchGain() {
+    if (!$('match').checked || !inStats || !outStats) return 1;
+    if (!Number.isFinite(inStats.lufs) || !Number.isFinite(outStats.lufs)) return 1;
+    const g = Math.pow(10, (outStats.lufs - inStats.lufs) / 20);
+    return Math.min(g, Math.pow(10, -inStats.peak / 20)); // never push the original past full scale
+  }
+  function mix() {
+    if (!gO) return;
+    const t = audio().currentTime, showBefore = before || !proc;
+    const ramp = (g, v) => { g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(v, t + 0.03); };
+    ramp(gO, showBefore ? matchGain() : 0);
+    ramp(gP, showBefore ? 0 : 1);
+  }
+  function play(at) {
+    if (!orig) return;
+    stopSources();
+    const c = audio();
+    if (c.state === 'suspended') c.resume();
+    if (!gO) {
+      gO = c.createGain(); gP = c.createGain();
+      gO.gain.value = gP.gain.value = 0;
+      gO.connect(c.destination); gP.connect(c.destination);
+    }
+    if (at >= dur() - 0.05) at = 0;
+    const when = c.currentTime + 0.03;
+    srcO = c.createBufferSource(); srcO.buffer = orig; srcO.connect(gO); srcO.start(when, at);
+    if (proc) { srcP = c.createBufferSource(); srcP.buffer = proc; srcP.connect(gP); srcP.start(when, at); }
+    t0 = when; off = at; playing = true;
+    mix();
+    $('play').classList.add('on');
+    $('play').setAttribute('aria-label', 'Pause');
+    tick();
+  }
+  function stop() {
+    if (playing) off = pos();
+    playing = false;
+    stopSources();
+    $('play').classList.remove('on');
+    $('play').setAttribute('aria-label', 'Play');
+    tick();
+  }
+  function seek(t) {
+    t = Math.max(0, Math.min(dur(), t));
+    if (playing) play(t); else { off = t; tick(); }
+  }
+  function setBefore(b) {
+    before = b;
+    $('before').setAttribute('aria-pressed', String(b));
+    $('after').setAttribute('aria-pressed', String(!b));
+    mix();
+  }
+  $('play').addEventListener('click', () => (playing ? stop() : play(pos())));
+  $('before').addEventListener('click', () => setBefore(true));
+  $('after').addEventListener('click', () => setBefore(false));
+  $('match').addEventListener('change', () => { mix(); draw(); });
+
+  let raf = 0; // one pending frame at most, however often play() restarts
+  function tick() {
+    const t = pos(), d = dur();
+    if (playing && t >= d - 0.01) { stop(); off = 0; }
+    $('cursor').style.transform = `translateX(${d ? (pos() / d) * $('wavebox').clientWidth : 0}px)`;
+    $('time').textContent = `${clock(pos())} / ${clock(d)}`;
+    if (playing) { if (!raf) raf = requestAnimationFrame(() => { raf = 0; tick(); }); }
+    else {
+      const w = $('wavebox');
+      w.setAttribute('aria-valuenow', Math.floor(pos()));
+      w.setAttribute('aria-valuetext', clock(pos()));
+    }
+  }
+
+  /* ---------- waveform ---------- */
+  const cv = $('wave'), cx = cv.getContext('2d');
+  let pkO = null, pkP = null;
+  function peaks(data, cols) {
+    const out = new Float32Array(cols * 2), per = data.length / cols;
+    for (let c = 0; c < cols; c++) {
+      let lo = 0, hi = 0;
+      for (let i = Math.floor(c * per), e = Math.min(data.length, Math.floor((c + 1) * per)); i < e; i++) {
+        const v = data[i];
+        if (v < lo) lo = v; else if (v > hi) hi = v;
+      }
+      out[2 * c] = lo; out[2 * c + 1] = hi;
+    }
+    return out;
+  }
+  function peaksFor() {
+    const dpr = devicePixelRatio || 1, w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
+    if (!w || !orig) return;
+    cv.width = w; cv.height = h;
+    pkO = peaks(orig.getChannelData(0), w);
+    pkP = procData ? peaks(procData, w) : null;
+  }
+  function draw() {
+    if (!pkO) return;
+    const w = cv.width, h = cv.height, mid = h / 2, k = mid * 0.92, css = getComputedStyle(document.documentElement);
+    cx.clearRect(0, 0, w, h);
+    const bars = (pk, color, g) => {
+      cx.fillStyle = color;
+      for (let x = 0; x < w; x++) {
+        const top = mid - pk[2 * x + 1] * k * g, bot = mid - pk[2 * x] * k * g;
+        cx.fillRect(x, top, 1, Math.max(1, bot - top));
+      }
+    };
+    // original drawn at the level you'd hear it, so the noise it had shows around the cleaned result
+    bars(pkO, css.getPropertyValue('--before').trim(), matchGain());
+    if (pkP) bars(pkP, css.getPropertyValue('--after').trim(), 1);
+  }
+  new ResizeObserver(() => { peaksFor(); draw(); tick(); }).observe(cv);
+
+  const box = $('wavebox');
+  let dragging = false, wasPlaying = false;
+  const timeAt = e => { const r = box.getBoundingClientRect(); return ((e.clientX - r.left) / r.width) * dur(); };
+  box.addEventListener('pointerdown', e => {
+    if (!orig) return;
+    dragging = true; wasPlaying = playing;
+    box.setPointerCapture(e.pointerId);
+    if (playing) stop();
+    off = Math.max(0, Math.min(dur(), timeAt(e)));
+    tick();
+  });
+  box.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    off = Math.max(0, Math.min(dur(), timeAt(e)));
+    tick();
+  });
+  const endDrag = () => { if (dragging) { dragging = false; if (wasPlaying) play(off); } };
+  box.addEventListener('pointerup', endDrag);
+  box.addEventListener('pointercancel', endDrag);
+  box.addEventListener('keydown', e => {
+    const step = e.shiftKey ? 1 : 5, map = { ArrowLeft: -step, ArrowRight: step, ArrowDown: -step, ArrowUp: step };
+    if (e.key in map) { e.preventDefault(); seek(pos() + map[e.key]); }
+    else if (e.key === 'Home') { e.preventDefault(); seek(0); }
+    else if (e.key === 'End') { e.preventDefault(); seek(dur()); }
+  });
+
+  addEventListener('keydown', e => {
+    if (!orig || e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = e.target.tagName;
+    if (tag === 'INPUT' || tag === 'BUTTON' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'A') return;
+    if (e.code === 'Space') { e.preventDefault(); playing ? stop() : play(pos()); }
+    else if (e.key === 'b' || e.key === 'B') setBefore(!before);
+  });
+
+  /* ---------- export ---------- */
+  function wav(x) {
+    const n = x.length, buf = new ArrayBuffer(44 + n * 3), v = new DataView(buf), u = new Uint8Array(buf);
+    const str = (o, s) => { for (let i = 0; i < s.length; i++) u[o + i] = s.charCodeAt(i); };
+    str(0, 'RIFF'); v.setUint32(4, 36 + n * 3, true); str(8, 'WAVE');
+    str(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, SR, true); v.setUint32(28, SR * 3, true); v.setUint16(32, 3, true); v.setUint16(34, 24, true);
+    str(36, 'data'); v.setUint32(40, n * 3, true);
+    for (let i = 0, o = 44; i < n; i++, o += 3) {
+      const s = Math.round(Math.max(-1, Math.min(1, x[i])) * 8388607);
+      u[o] = s & 255; u[o + 1] = (s >> 8) & 255; u[o + 2] = (s >> 16) & 255;
+    }
+    return new Blob([buf], { type: 'audio/wav' });
+  }
+  $('dl').addEventListener('click', () => {
+    if (!procData) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(wav(procData));
+    a.download = `${baseName}-clean.wav`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  });
+
+  document.addEventListener('themechange', draw); // theme.js owns the toggle; the canvas just repaints
+
+  render();
+})();

@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="no-referrer">
+<title>How to clean up a voice recording with Shuddha Voice (step-by-step guide)</title>
+<meta name="description" content="Remove background noise, hum and harsh S sounds from a voice recording in four steps, what every setting does, settings for phone, laptop and lav mics, and FAQ.">
+<meta name="author" content="Dipesh Sapkota">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://dszae.github.io/Shuddha-Voice/guide/">
+<meta name="theme-color" content="#f2eee5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Shuddha Voice">
+<meta property="og:url" content="https://dszae.github.io/Shuddha-Voice/guide/">
+<meta property="og:title" content="How to clean up a voice recording with Shuddha Voice">
+<meta property="og:description" content="A first cleanup in four steps, what every setting does, and starting settings for phone, laptop, USB and lav mics.">
+<meta property="og:image" content="https://dszae.github.io/Shuddha-Voice/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shuddha Voice: a waveform before and after voice cleanup">
+<meta property="article:author" content="https://www.dipeshsapkota7.com.np/">
+<meta property="article:published_time" content="2026-12-05">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@DszAe18">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../theme.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Shuddha Voice", "item": "https://dszae.github.io/Shuddha-Voice/" },
+        { "@type": "ListItem", "position": 2, "name": "Guide", "item": "https://dszae.github.io/Shuddha-Voice/guide/" }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://dszae.github.io/Shuddha-Voice/guide/#article",
+      "headline": "How to clean up a voice recording with Shuddha Voice",
+      "description": "A first cleanup in four steps, what every setting does, starting settings for common microphones, and answers to common questions.",
+      "image": "https://dszae.github.io/Shuddha-Voice/og.png",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://dszae.github.io/Shuddha-Voice/guide/",
+      "about": { "@id": "https://dszae.github.io/Shuddha-Voice/#app" },
+      "isPartOf": { "@id": "https://dszae.github.io/Shuddha-Voice/#website" },
+      "author": { "@type": "Person", "@id": "https://www.dipeshsapkota7.com.np/#author", "name": "Dipesh Sapkota", "url": "https://www.dipeshsapkota7.com.np/" },
+      "publisher": { "@type": "Person", "@id": "https://www.dipeshsapkota7.com.np/#author", "name": "Dipesh Sapkota" }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://dszae.github.io/Shuddha-Voice/guide/#howto",
+      "name": "How to clean up a voice recording in your browser with Shuddha Voice",
+      "description": "Remove background noise and hum from a voice recording, compare before and after, and download a 48 kHz WAV.",
+      "totalTime": "PT2M",
+      "estimatedCost": { "@type": "MonetaryAmount", "currency": "USD", "value": "0" },
+      "tool": [{ "@type": "HowToTool", "name": "A recent web browser (Chrome, Edge, Firefox or Safari)" }],
+      "supply": [{ "@type": "HowToSupply", "name": "An audio or video file with speech, or a microphone" }],
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "Open a file or record one", "url": "https://dszae.github.io/Shuddha-Voice/guide/#step-open", "image": "https://dszae.github.io/Shuddha-Voice/img/drop.webp", "text": "Go to dszae.github.io/Shuddha-Voice and click Choose a file, drag an audio or video file onto the page, or press Record from mic." },
+        { "@type": "HowToStep", "position": 2, "name": "Let it clean", "url": "https://dszae.github.io/Shuddha-Voice/guide/#step-clean", "text": "Shuddha Voice cleans the whole file with the default settings straight away. The bar on the waveform shows progress." },
+        { "@type": "HowToStep", "position": 3, "name": "Listen and compare", "url": "https://dszae.github.io/Shuddha-Voice/guide/#step-listen", "image": "https://dszae.github.io/Shuddha-Voice/img/editor.webp", "text": "Press Play or Space, then switch between Before and After (or press B) while it plays. Keep Match loudness on so the comparison is fair." },
+        { "@type": "HowToStep", "position": 4, "name": "Adjust and download", "url": "https://dszae.github.io/Shuddha-Voice/guide/#step-download", "text": "Change any setting if needed, then press Download WAV to save a 48 kHz, 24-bit mono WAV named after your file with -clean on the end." }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://dszae.github.io/Shuddha-Voice/guide/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is Shuddha Voice free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. There is no account, no watermark and no limit on how many files you clean." } },
+        { "@type": "Question", "name": "Is my audio uploaded anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. Your file is decoded and processed inside the browser tab. The page's Content Security Policy sets connect-src 'none', so the browser blocks every upload, fetch and beacon. You can check this yourself: open your browser's developer tools, go to the Network tab, and process a file. No requests appear." } },
+        { "@type": "Question", "name": "Does Shuddha Voice work offline?", "acceptedAnswer": { "@type": "Answer", "text": "Once the page has loaded, yes. Processing doesn't need an internet connection." } },
+        { "@type": "Question", "name": "Why does my voice sound underwater or robotic after cleaning?", "acceptedAnswer": { "@type": "Answer", "text": "Noise reduction is too strong for that recording. Lower it to 40 to 60 percent. It happens most when loud noise sits under quiet speech." } },
+        { "@type": "Question", "name": "Can Shuddha Voice remove echo, music or other voices?", "acceptedAnswer": { "@type": "Answer", "text": "No. It removes steady background noise such as fans, air conditioning and hiss, plus electrical hum. Echo, music and other people talking need different tools." } },
+        { "@type": "Question", "name": "Why is the output mono?", "acceptedAnswer": { "@type": "Answer", "text": "A voice is recorded from one point, so two identical channels add nothing. Stereo files are mixed down to mono, which keeps processing faster and files smaller. Video editors play a mono track in both speakers." } },
+        { "@type": "Question", "name": "Why does Shuddha Voice export 48 kHz?", "acceptedAnswer": { "@type": "Answer", "text": "48 kHz is the standard sample rate for video, so the WAV goes into Premiere Pro, DaVinci Resolve or CapCut without resampling." } },
+        { "@type": "Question", "name": "What is LUFS?", "acceptedAnswer": { "@type": "Answer", "text": "LUFS (loudness units relative to full scale) measures loudness the way people hear it, not just the peaks. It is defined in ITU-R BS.1770. Streaming apps use it to play everything at a similar volume, which is why each platform has a target." } },
+        { "@type": "Question", "name": "What LUFS should I use for YouTube, Instagram or podcasts?", "acceptedAnswer": { "@type": "Answer", "text": "Use -14 LUFS for YouTube, Instagram Reels, TikTok and Facebook, -16 LUFS for podcasts (the level Apple Podcasts recommends), and -23 LUFS for TV and broadcast delivery under EBU R 128." } },
+        { "@type": "Question", "name": "How long can a file be?", "acceptedAnswer": { "@type": "Answer", "text": "Up to 30 minutes and 1 GB. Longer recordings need a lot of memory in the browser, so split them into parts first." } },
+        { "@type": "Question", "name": "Which browsers does Shuddha Voice support?", "acceptedAnswer": { "@type": "Answer", "text": "Recent versions of Chrome, Edge, Firefox and Safari, with JavaScript turned on. It can run in a mobile browser too, but phones have less memory, so stick to short files there." } },
+        { "@type": "Question", "name": "Who made Shuddha Voice?", "acceptedAnswer": { "@type": "Answer", "text": "Dipesh Sapkota, a computer engineering student at IOE Thapathali Campus, Tribhuvan University, Nepal." } },
+        { "@type": "Question", "name": "Is Shuddha Voice open source?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The code is on GitHub at https://github.com/Dszae/Shuddha-Voice under the MIT license. It is plain HTML, CSS and JavaScript with no build step, so you can read every line that touches your audio." } },
+        { "@type": "Question", "name": "What does Shuddha mean?", "acceptedAnswer": { "@type": "Answer", "text": "Shuddha (शुद्ध) is Nepali and Sanskrit for pure, so Shuddha Voice means pure voice. It is sometimes spelled Suddha or Shudha." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the guide</a>
+
+<header class="top">
+  <a class="brand" href="../">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h3l2-7 3 14 2-10 2 6 2-3h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="word">Shuddha Voice</span>
+  </a>
+  <p class="tag">Voice cleanup that stays on your computer</p>
+  <nav class="top-nav" aria-label="Site">
+    <a href="../#privacy">Privacy</a>
+    <a href="#maker">About</a>
+    <a class="btn primary small keep" href="../">Open app</a>
+    <button id="theme" class="icon-btn" type="button" aria-label="Switch theme">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="main" class="doc">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Shuddha Voice</a><span aria-hidden="true">/</span><span aria-current="page">Guide</span></nav>
+  <header class="doc-head">
+    <h1>How to clean up a voice recording with Shuddha Voice</h1>
+    <p class="lede">Shuddha Voice removes background noise, electrical hum and harsh S sounds from a voice recording, evens out the level and sets the loudness, all inside your browser. This guide gets you through a first cleanup in about two minutes, then explains every setting so you know what to change when something sounds off.</p>
+    <p class="byline">By <a href="https://www.dipeshsapkota7.com.np/" target="_blank" rel="me noopener noreferrer">Dipesh Sapkota</a> · <time datetime="2026-12-05">5 December 2026</time> · 7 min read</p>
+  </header>
+
+  <div class="doc-grid">
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#quick-start">Your first cleanup</a></li>
+        <li><a href="#settings">What each setting does</a></li>
+        <li><a href="#recipes">Settings for common mics</a></li>
+        <li><a href="#editing">Using it in your video editor</a></li>
+        <li><a href="#recording-tips">Recording tips</a></li>
+        <li><a href="#shortcuts">Keyboard shortcuts</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ol>
+      <a class="btn primary" href="../">Open Shuddha Voice</a>
+    </aside>
+
+    <article class="prose">
+      <section id="quick-start" aria-labelledby="h-quick">
+        <h2 id="h-quick">Your first cleanup in four steps</h2>
+        <ol class="steps">
+          <li id="step-open">
+            <h3>Open a file or record one</h3>
+            <p>On the <a href="../">Shuddha Voice page</a>, click <span class="ui">Choose a file</span> or drag a file anywhere onto the page. Audio files (WAV, MP3, M4A, AAC, OGG, FLAC) and video files (MP4, MOV, WEBM) both work. For a video, Shuddha Voice takes its sound track.</p>
+            <p>No file yet? Press <span class="ui">Record from mic</span>, allow microphone access, talk, and press it again to stop. The recording opens straight away.</p>
+            <figure>
+              <img src="../img/drop.webp" width="1695" height="720" alt="Shuddha Voice's start screen with a Choose a file button and a Record from mic button" loading="lazy" decoding="async">
+              <figcaption>The start screen. You can drop a file anywhere on the page, not only on this box.</figcaption>
+            </figure>
+          </li>
+          <li id="step-clean">
+            <h3>Let it clean</h3>
+            <p>Shuddha Voice cleans the whole file with the default settings as soon as it opens. A small progress bar sits on the waveform while it works. Longer files take longer, and the first pass is the slowest because that's when noise reduction runs. Changing tone or loudness later is quicker.</p>
+          </li>
+          <li id="step-listen">
+            <h3>Listen and compare</h3>
+            <p>Press the play button or <kbd>Space</kbd>. While it plays, switch between <span class="ui">Before</span> and <span class="ui">After</span>, or press <kbd>B</kbd>. Click anywhere on the waveform to jump there.</p>
+            <p>Leave <span class="ui">Match loudness</span> ticked. It plays the original at the same loudness as the cleaned version, because the louder of two clips always sounds better at first, even when it isn't.</p>
+            <figure>
+              <img src="../img/editor.webp" width="1695" height="526" alt="Shuddha Voice's editor: a red cleaned waveform over a grey original, with play, Before and After buttons, and loudness meters" loading="lazy" decoding="async">
+              <figcaption>Grey is the original, red is the result. The grey you can see between words is the noise that was taken out.</figcaption>
+            </figure>
+          </li>
+          <li id="step-download">
+            <h3>Adjust, then download</h3>
+            <p>If something sounds off, the next section says which setting to move. When you're happy, press <span class="ui">Download WAV</span>. You get a 48&nbsp;kHz, 24-bit mono WAV, the same length as the file you opened, named after it with <code>-clean</code> on the end. <code>interview.mp4</code> becomes <code>interview-clean.wav</code>.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="settings" aria-labelledby="h-settings">
+        <h2 id="h-settings">What each setting does</h2>
+        <p>The defaults suit most speech recorded indoors, so you may not need to touch anything. Your settings are remembered in this browser for next time, and <span class="ui">Reset everything to defaults</span> at the bottom of the Finish panel puts them back.</p>
+        <figure>
+          <img src="../img/controls.webp" width="1698" height="773" alt="The three settings panels: Clean, Tone and Finish" loading="lazy" decoding="async">
+          <figcaption>The settings, grouped in the order the sound goes through them.</figcaption>
+        </figure>
+
+        <h3 id="noise-reduction">Noise reduction <small>default 70%</small></h3>
+        <p>Turns down steady background sound: fans, air conditioning, computer noise and the hiss you get from cheap mics or high gain. Shuddha Voice learns what the noise sounds like from the quietest moments in your file, then removes that sound everywhere.</p>
+        <p><strong>Turn it down</strong> to 40–60% if the voice starts to sound watery, metallic or underwater. <strong>Turn it up</strong> toward 100% for a loud fan. It can't remove sounds that keep changing, like traffic, music, a barking dog or other people talking.</p>
+
+        <h3 id="mains-hum">Mains hum <small>default Auto</small></h3>
+        <p>Hum is a low, steady buzz picked up from electrical wiring, often from a cheap cable or a laptop on its charger. On Auto, Shuddha Voice listens for it and removes it only if it's there. The note under the buttons tells you what it found.</p>
+        <p>If you can still hear a buzz, pick the frequency yourself. It's 50&nbsp;Hz in Nepal, India, Europe, Australia and most of Asia and Africa, and 60&nbsp;Hz in the US, Canada, Mexico, Brazil, South Korea and the Philippines. Japan uses both: 50&nbsp;Hz in the east, 60&nbsp;Hz in the west. Shuddha Voice cuts that frequency and seven harmonics above it with very narrow filters, so the voice itself isn't touched.</p>
+
+        <h3 id="low-cut">Low cut <small>default 80 Hz</small></h3>
+        <p>Removes rumble below the voice: footsteps, bumps on the desk, traffic rumble, wind and a lav mic rubbing on clothes. Raise it to 100–120&nbsp;Hz for a laptop mic on a desk or a lot of handling noise. Lower it to 60&nbsp;Hz if a deep voice sounds thin.</p>
+
+        <h3 id="presets">Tone presets</h3>
+        <ul>
+          <li><strong>Natural</strong> changes nothing. Start here with a decent mic.</li>
+          <li><strong>Warm</strong> adds body to thin phone and laptop recordings.</li>
+          <li><strong>Clear</strong> brings words forward when the sound is muffled, like a lav under a shirt.</li>
+          <li><strong>Broadcast</strong> is fuller and closer, like radio.</li>
+          <li><strong>Airy</strong> brightens a dull mic.</li>
+        </ul>
+        <p>Moving any of the three sliders below the presets turns it into your own setting.</p>
+
+        <h3 id="warmth-clarity-air">Warmth, Clarity and Air <small>±6 dB</small></h3>
+        <p><strong>Warmth</strong> works around 200&nbsp;Hz, the chest and body of a voice. <strong>Clarity</strong> works around 3&nbsp;kHz, where words get their definition. <strong>Air</strong> works around 9&nbsp;kHz, the breath and sparkle on top. Moves of 1–3&nbsp;dB are usually enough. If the voice gets boomy, lower Warmth. If it gets harsh, lower Clarity. If it gets hissy, lower Air.</p>
+
+        <h3 id="de-esser">De-esser <small>default 40%</small></h3>
+        <p>Softens sharp S, SH and T sounds that sting in headphones. They get worse when you boost Clarity or Air, so raise the de-esser along with those. If the speaker starts to sound like they have a lisp, it's too high.</p>
+
+        <h3 id="leveler">Leveler <small>default 50%</small></h3>
+        <p>Brings loud and quiet parts closer together, so you don't have to ride the volume in your editor. It helps when someone leans in and out from the mic or gets excited. Lower it for a dramatic read where the quiet parts should stay quiet. Very high values also lift breaths and room sound.</p>
+
+        <h3 id="loudness">Loudness</h3>
+        <p>Sets how loud the finished file is, measured in LUFS. Pick the one that matches where it's going:</p>
+        <ul>
+          <li><strong>−14 LUFS</strong> for YouTube, Instagram Reels, TikTok and Facebook.</li>
+          <li><strong>−16 LUFS</strong> for podcasts. It's the level Apple Podcasts recommends.</li>
+          <li><strong>−23 LUFS</strong> for TV and broadcast delivery under the EBU R&nbsp;128 standard.</li>
+          <li><strong>Leave as is</strong> keeps your level and only catches peaks that would clip.</li>
+        </ul>
+        <p>The three targets also hold peaks at −1&nbsp;dBFS, which leaves room for MP3 and AAC encoding on the platforms. The meters under the waveform show the loudness going in, coming out, and the highest peak.</p>
+        <p>A very punchy recording can land a little under −14. Getting it all the way there would mean squashing every loud word by more than 6&nbsp;dB, which you'd hear, so Shuddha Voice stops at that point. The Out meter shows where it actually landed.</p>
+      </section>
+
+      <section id="recipes" aria-labelledby="h-recipes">
+        <h2 id="h-recipes">Starting settings for common recordings</h2>
+        <p>Use these as a starting point and then trust your ears. Anything not listed stays at the default.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Recording</th><th scope="col">Noise</th><th scope="col">Low cut</th><th scope="col">Preset</th><th scope="col">Also change</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Phone voice memo</th><td>60%</td><td>100 Hz</td><td>Warm</td><td>De-esser 50%</td></tr>
+              <tr><th scope="row">Laptop mic, fan running</th><td>85%</td><td>120 Hz</td><td>Warm</td><td>None</td></tr>
+              <tr><th scope="row">USB mic podcast</th><td>50%</td><td>80 Hz</td><td>Broadcast</td><td>Loudness −16</td></tr>
+              <tr><th scope="row">Lav mic for a vlog or interview</th><td>70%</td><td>100 Hz</td><td>Clear</td><td>Leveler 60%</td></tr>
+              <tr><th scope="row">Voiceover for Reels or YouTube</th><td>50%</td><td>80 Hz</td><td>Broadcast</td><td>Loudness −14</td></tr>
+              <tr><th scope="row">Recording with an electrical buzz</th><td>70%</td><td>80 Hz</td><td>Natural</td><td>Hum 50 or 60 Hz</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="editing" aria-labelledby="h-editing">
+        <h2 id="h-editing">Using the cleaned audio in your video editor</h2>
+        <p>The WAV is the same length as the file you opened and starts at the same moment, so it lines up if you place it at the start of the clip. This works the same way in Premiere Pro, DaVinci Resolve, CapCut and Final Cut Pro:</p>
+        <ol>
+          <li>Import the <code>-clean.wav</code> file into your project.</li>
+          <li>Put it on an audio track under the video, starting on the same frame as the clip.</li>
+          <li>Mute the clip's original audio, or unlink it and delete it.</li>
+        </ol>
+        <p>Play a few seconds with someone talking on screen. If the lips look slightly off, nudge the audio by a frame or two. If you cut the video before cleaning, export the audio from that edited sequence and clean that, so the lengths still match.</p>
+      </section>
+
+      <section id="recording-tips" aria-labelledby="h-tips">
+        <h2 id="h-tips">Recording tips that make cleanup easier</h2>
+        <ul>
+          <li><strong>Leave 3–5 seconds of silence at the start.</strong> Shuddha Voice learns the noise from the quietest parts of the file, so a stretch of plain room sound gives it a clean sample to work from.</li>
+          <li><strong>Get close to the mic,</strong> about a hand's width away. The closer you are, the louder your voice is compared with the room.</li>
+          <li><strong>Turn off fans and the AC for the take</strong> if you can. Noise reduction handles a little noise far better than a lot.</li>
+          <li><strong>Record in a soft room.</strong> Curtains, a bed or a wardrobe full of clothes soak up echo. Shuddha Voice can't remove echo once it's recorded.</li>
+          <li><strong>Keep peaks below the red.</strong> Aim for peaks around −12 to −6&nbsp;dBFS in your recording app. Clipped, distorted audio can't be repaired here.</li>
+          <li><strong>Watch out for your app's own noise filter.</strong> Phone and meeting apps often run their own noise suppression, which can make a voice warble. Shuddha Voice's Record button turns the browser's filters off and records the raw sound.</li>
+        </ul>
+      </section>
+
+      <section id="shortcuts" aria-labelledby="h-shortcuts">
+        <h2 id="h-shortcuts">Keyboard shortcuts</h2>
+        <dl class="shortcuts">
+          <div><dt><kbd>Space</kbd></dt><dd>Play or pause</dd></div>
+          <div><dt><kbd>B</kbd></dt><dd>Switch between Before and After</dd></div>
+          <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Skip back or forward 5 seconds (click the waveform first)</dd></div>
+          <div><dt><kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd></dt><dd>Skip 1 second</dd></div>
+          <div><dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>Jump to the start or the end</dd></div>
+        </dl>
+      </section>
+
+      <section id="faq" aria-labelledby="h-faq">
+        <h2 id="h-faq">Questions</h2>
+        <h3>Is Shuddha Voice free?</h3>
+        <p>Yes. There is no account, no watermark and no limit on how many files you clean.</p>
+        <h3>Is my audio uploaded anywhere?</h3>
+        <p>No. Your file is decoded and processed inside the browser tab. The page's Content Security Policy sets <code>connect-src 'none'</code>, so the browser blocks every upload, fetch and beacon. You can check this yourself: open your browser's developer tools, go to the Network tab, and process a file. No requests appear.</p>
+        <h3>Does Shuddha Voice work offline?</h3>
+        <p>Once the page has loaded, yes. Processing doesn't need an internet connection.</p>
+        <h3>Why does my voice sound underwater or robotic after cleaning?</h3>
+        <p>Noise reduction is too strong for that recording. Lower it to 40 to 60 percent. It happens most when loud noise sits under quiet speech.</p>
+        <h3>Can Shuddha Voice remove echo, music or other voices?</h3>
+        <p>No. It removes steady background noise such as fans, air conditioning and hiss, plus electrical hum. Echo, music and other people talking need different tools.</p>
+        <h3>Why is the output mono?</h3>
+        <p>A voice is recorded from one point, so two identical channels add nothing. Stereo files are mixed down to mono, which keeps processing faster and files smaller. Video editors play a mono track in both speakers.</p>
+        <h3>Why does Shuddha Voice export 48 kHz?</h3>
+        <p>48 kHz is the standard sample rate for video, so the WAV goes into Premiere Pro, DaVinci Resolve or CapCut without resampling.</p>
+        <h3>What is LUFS?</h3>
+        <p>LUFS (loudness units relative to full scale) measures loudness the way people hear it, not just the peaks. It is defined in ITU-R BS.1770. Streaming apps use it to play everything at a similar volume, which is why each platform has a target.</p>
+        <h3>What LUFS should I use for YouTube, Instagram or podcasts?</h3>
+        <p>Use −14 LUFS for YouTube, Instagram Reels, TikTok and Facebook, −16 LUFS for podcasts (the level Apple Podcasts recommends), and −23 LUFS for TV and broadcast delivery under EBU R 128.</p>
+        <h3>How long can a file be?</h3>
+        <p>Up to 30 minutes and 1 GB. Longer recordings need a lot of memory in the browser, so split them into parts first.</p>
+        <h3>Which browsers does Shuddha Voice support?</h3>
+        <p>Recent versions of Chrome, Edge, Firefox and Safari, with JavaScript turned on. It can run in a mobile browser too, but phones have less memory, so stick to short files there.</p>
+        <h3>Who made Shuddha Voice?</h3>
+        <p><a href="https://www.dipeshsapkota7.com.np/" target="_blank" rel="me noopener noreferrer">Dipesh Sapkota</a>, a computer engineering student at IOE Thapathali Campus, Tribhuvan University, Nepal.</p>
+        <h3>Is Shuddha Voice open source?</h3>
+        <p>Yes. The code is <a href="https://github.com/Dszae/Shuddha-Voice" target="_blank" rel="noopener noreferrer">on GitHub</a> under the MIT license. It's plain HTML, CSS and JavaScript with no build step, so you can read every line that touches your audio.</p>
+        <h3>What does Shuddha mean?</h3>
+        <p>Shuddha (<span lang="ne">शुद्ध</span>) is Nepali and Sanskrit for “pure”, so Shuddha Voice means pure voice. It's sometimes spelled Suddha or Shudha.</p>
+      </section>
+
+      <aside class="cta">
+        <p>Got a recording to fix?</p>
+        <a class="btn primary" href="../">Open Shuddha Voice</a>
+      </aside>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <section class="privacy">
+    <h2>Where your audio goes</h2>
+    <p>Nowhere. The file is decoded and processed inside your browser tab, and the WAV is built on your machine. No analytics, cookies, ads, CDNs or web fonts. <a href="../#privacy">More on privacy</a>.</p>
+  </section>
+  <section id="maker" class="maker">
+    <h2>Made by <a href="https://www.dipeshsapkota7.com.np/" target="_blank" rel="me noopener noreferrer">Dipesh Sapkota</a></h2>
+    <p>Computer engineering student at IOE Thapathali Campus.</p>
+    <ul class="socials">
+      <li><a href="https://www.dipeshsapkota7.com.np/" target="_blank" rel="me noopener noreferrer" title="Website"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.8 12h18.4M12 2.8c2.5 2.5 3.8 5.6 3.8 9.2s-1.3 6.7-3.8 9.2c-2.5-2.5-3.8-5.6-3.8-9.2S9.5 5.3 12 2.8z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="sr">Website</span></a></li>
+      <li><a href="https://github.com/dszae" target="_blank" rel="me noopener noreferrer" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg><span class="sr">GitHub</span></a></li>
+      <li><a href="https://linkedin.com/in/dipeshsapkota7" target="_blank" rel="me noopener noreferrer" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="sr">LinkedIn</span></a></li>
+      <li><a href="https://youtube.com/@dszae" target="_blank" rel="me noopener noreferrer" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.87.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg><span class="sr">YouTube</span></a></li>
+      <li><a href="https://instagram.com/dsz.ae" target="_blank" rel="me noopener noreferrer" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/></svg><span class="sr">Instagram</span></a></li>
+      <li><a href="https://x.com/DszAe18" target="_blank" rel="me noopener noreferrer" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.59l5.24 6.93zm-1.29 19.5h2.04L6.49 3.24H4.3z"/></svg><span class="sr">X</span></a></li>
+      <li><a href="https://facebook.com/dsz.ae" target="_blank" rel="me noopener noreferrer" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.1 23.69v-7.98H6.63v-3.67H9.1v-1.58c0-4.09 1.85-5.98 5.86-5.98.4 0 .96.04 1.47.1.38.04.76.11 1.14.2v3.32a8.6 8.6 0 0 0-1.39-.04c-.7 0-1.26.1-1.67.31-.29.15-.53.36-.68.62-.26.42-.38 1-.38 1.75v1.3h3.92l-.39 2.1-.29 1.57h-3.24v8.24C19.4 23.24 24 18.18 24 12.04 24 5.42 18.63.04 12 .04S0 5.42 0 12.04c0 5.63 3.87 10.35 9.1 11.65z"/></svg><span class="sr">Facebook</span></a></li>
+    </ul>
+  </section>
+  <p class="copy">© 2026 Dipesh Sapkota · <a href="../">Shuddha Voice</a> · <a href="https://github.com/Dszae/Shuddha-Voice" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../llms.txt">llms.txt</a></p>
+</footer>
+</body>
+</html>

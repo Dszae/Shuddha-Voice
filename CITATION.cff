@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use Shuddha Voice in your work, please cite it as below."
+title: "Shuddha Voice"
+type: software
+abstract: "A free, open-source voice cleanup tool that runs entirely in the web browser. It removes background noise and 50/60 Hz mains hum, softens harsh S sounds, evens out levels and normalises loudness to -14, -16 or -23 LUFS (ITU-R BS.1770-4), exporting a 48 kHz, 24-bit WAV. Audio never leaves the user's device."
+authors:
+  - family-names: Sapkota
+    given-names: Dipesh
+    orcid: "https://orcid.org/0009-0001-7595-5114"
+    affiliation: "IOE Thapathali Campus, Tribhuvan University"
+    website: "https://www.dipeshsapkota7.com.np/"
+repository-code: "https://github.com/Dszae/Shuddha-Voice"
+url: "https://dszae.github.io/Shuddha-Voice/"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-05
+keywords:
+  - voice cleanup
+  - noise reduction
+  - speech enhancement
+  - hum removal
+  - de-esser
+  - loudness normalization
+  - LUFS
+  - Web Audio
