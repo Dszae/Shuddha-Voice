@@ -415,7 +415,8 @@
     before = b;
     $('before').setAttribute('aria-pressed', String(b));
     $('after').setAttribute('aria-pressed', String(!b));
-    mix();
+    $('wavebox').classList.toggle('hear-before', b);
+    mix(); draw();
   }
   $('play').addEventListener('click', () => (playing ? stop() : play(pos())));
   $('before').addEventListener('click', () => setBefore(true));
@@ -469,9 +470,16 @@
         cx.fillRect(x, top, 1, Math.max(1, bot - top));
       }
     };
-    // original drawn at the level you'd hear it, so the noise it had shows around the cleaned result
-    bars(pkO, css.getPropertyValue('--before').trim(), matchGain());
-    if (pkP) bars(pkP, css.getPropertyValue('--after').trim(), 1);
+    // The version you're hearing goes on top in orange, the other sits behind in grey.
+    // The original is drawn at the level you'd hear it, so its noise shows between the words.
+    const dim = css.getPropertyValue('--wave-dim').trim(), on = css.getPropertyValue('--wave-on').trim();
+    if (before || !pkP) {
+      if (pkP) bars(pkP, dim, 1);
+      bars(pkO, before ? on : dim, matchGain());
+    } else {
+      bars(pkO, dim, matchGain());
+      bars(pkP, on, 1);
+    }
   }
   new ResizeObserver(() => { peaksFor(); draw(); ruler(); tick(); }).observe(cv);
 
