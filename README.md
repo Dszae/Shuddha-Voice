@@ -41,7 +41,7 @@ The [guide](https://dszae.github.io/Shuddha-Voice/guide/) explains every setting
 
 ## Your audio stays on your computer
 
-Everything runs in the browser tab and a Web Worker. There's no server doing the processing, and the page's Content Security Policy sets `connect-src 'none'`, so the browser blocks every fetch, upload and beacon even if some code tried. No analytics, cookies, ads, CDNs or web fonts. Settings are kept in your browser's local storage. Once the page has loaded, it works offline.
+Everything runs in the browser tab and a Web Worker. There's no server doing the processing, and the page's Content Security Policy sets `connect-src 'none'`, so the browser blocks every fetch, upload and beacon even if some code tried. No analytics, cookies, ads or CDNs, and the one font (IBM Plex Sans) is served from the site itself. Settings are kept in your browser's local storage. Once the page has loaded, it works offline.
 
 ## How it works
 
@@ -69,6 +69,8 @@ The rest is plain HTML, CSS and JavaScript with no build step and no dependencie
 | `dsp.js` | Web Worker with all the audio processing |
 | `dsp.test.js` | Self-check for the DSP |
 | `style.css`, `theme.js` | Styles (light and dark) and the theme switch |
+| `fonts/` | IBM Plex Sans (variable weight, Latin subset) and its SIL Open Font License |
+| `1edc62b7e199b00b5f8c271a641c165b.txt` | IndexNow key, so the site can tell Bing and other IndexNow search engines about updates |
 | `_headers`, `vercel.json` | Security headers for Cloudflare Pages, Netlify or Vercel |
 
 ## Run it locally

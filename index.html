@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types shuddha">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types shuddha">
 <meta name="referrer" content="no-referrer">
-<title>Shuddha Voice: free voice cleanup and noise removal in your browser</title>
+<title>Shuddha Voice: free online voice cleanup and noise removal</title>
 <meta name="description" content="Remove background noise, hum and harsh S sounds from voice recordings and set loudness for YouTube or podcasts. Free, runs in your browser, nothing uploaded.">
 <meta name="author" content="Dipesh Sapkota">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="qpjeDFTM0J0MTfPl4kv9-hMPLfjeNFKUhhZYTMNQaiA" />
 <link rel="canonical" href="https://dszae.github.io/Shuddha-Voice/">
 <meta name="theme-color" content="#f2eee5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
@@ -25,6 +26,7 @@
 <meta name="twitter:creator" content="@DszAe18">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 <script src="app.js" defer></script>
@@ -69,7 +71,9 @@
       ],
       "screenshot": "https://dszae.github.io/Shuddha-Voice/img/editor.webp",
       "image": "https://dszae.github.io/Shuddha-Voice/og.png",
+      "softwareVersion": "1.0.0",
       "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
       "inLanguage": "en",
       "isPartOf": { "@id": "https://dszae.github.io/Shuddha-Voice/#website" },
       "author": { "@id": "https://www.dipeshsapkota7.com.np/#author" },
@@ -250,7 +254,7 @@
     <p>Nowhere. The file is decoded and processed inside this browser tab, and the WAV is built on your machine.</p>
     <ul>
       <li>The page's security policy sets <code>connect-src 'none'</code>, so the browser itself refuses any upload, fetch or beacon, even if the code tried.</li>
-      <li>No analytics, cookies, ads, CDNs or web fonts. Every file comes from this site.</li>
+      <li>No analytics, cookies, ads or CDNs. Every file, the font included, comes from this site.</li>
       <li>Your settings and theme are saved in this browser's local storage and nowhere else.</li>
       <li>The microphone is only opened when you press Record, and it's released when you stop.</li>
     </ul>

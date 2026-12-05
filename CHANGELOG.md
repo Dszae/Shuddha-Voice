@@ -2,6 +2,15 @@
 
 All notable changes to Shuddha Voice are listed here. Dates are in YYYY-MM-DD.
 
+## [Unreleased]
+
+### Changed
+
+- The interface uses IBM Plex Sans, served from the site (`fonts/`, SIL Open Font License)
+- Interface polish: 4px spacing grid, one accent colour, consistent corner radii and one easing curve
+- The guide no longer scrolls sideways on phones
+- Two new guide questions: how it compares with Adobe Podcast Enhance Speech and with Audacity
+
 ## [1.0.0] - 2026-12-05
 
 First public release, live at https://dszae.github.io/Shuddha-Voice/.

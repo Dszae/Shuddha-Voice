@@ -20,9 +20,14 @@ Shuddha (शुद्ध) is Nepali and Sanskrit for "pure", so Shuddha Voice me
 - Processing order: low cut filter, mains hum notches (auto-detected 50 or 60 Hz plus 7 harmonics), spectral noise reduction (noise profile from the quietest 10% of the file), EQ (Natural, Warm, Clear, Broadcast and Airy presets; Warmth 200 Hz, Clarity 3 kHz, Air 9 kHz, each ±6 dB), de-esser above 5 kHz, leveler (soft-knee compressor), loudness normalisation per ITU-R BS.1770 with a -1 dBFS limiter.
 - Defaults: noise reduction 70%, hum Auto, low cut 80 Hz, preset Natural, de-esser 40%, leveler 50%, loudness -14 LUFS.
 - Loudness targets: -14 LUFS for YouTube, Instagram Reels, TikTok and Facebook; -16 LUFS for podcasts (Apple Podcasts' recommendation); -23 LUFS for TV and broadcast (EBU R 128).
-- Privacy: processing happens in the browser tab and a Web Worker. No analytics, cookies, ads, third-party scripts or web fonts. Settings are kept in the browser's localStorage.
+- Privacy: processing happens in the browser tab and a Web Worker. No analytics, cookies, ads or third-party scripts. The one font, IBM Plex Sans, is served from the site itself. Settings are kept in the browser's localStorage.
 - Works offline once the page has loaded. Needs a recent Chrome, Edge, Firefox or Safari with JavaScript.
 - Limits: removes steady noise and hum. It does not remove echo, music or other voices, and it can't repair clipped audio.
+
+## Compared with other tools
+
+- Adobe Podcast Enhance Speech uploads the file to Adobe and rebuilds the voice with an AI model, which can change how it sounds. Shuddha Voice keeps the file on the computer and uses standard filters, so the voice stays the same person's voice; it can't rescue a recording that is mostly noise or echo.
+- Audacity can do most of the same steps by hand with Noise Reduction, Notch Filter, Filter Curve EQ, Compressor and Loudness Normalization. Shuddha Voice does them in one pass with speech-tuned settings and no install.
 
 ## Author
 

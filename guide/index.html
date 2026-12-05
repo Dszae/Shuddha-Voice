@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="referrer" content="no-referrer">
-<title>How to clean up a voice recording with Shuddha Voice (step-by-step guide)</title>
+<title>How to clean up a voice recording: noise, hum and loudness</title>
 <meta name="description" content="Remove background noise, hum and harsh S sounds from a voice recording in four steps, what every setting does, settings for phone, laptop and lav mics, and FAQ.">
 <meta name="author" content="Dipesh Sapkota">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -27,6 +27,7 @@
 <meta name="twitter:creator" content="@DszAe18">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <script src="../theme.js"></script>
 <script type="application/ld+json">
@@ -80,6 +81,8 @@
         { "@type": "Question", "name": "Does Shuddha Voice work offline?", "acceptedAnswer": { "@type": "Answer", "text": "Once the page has loaded, yes. Processing doesn't need an internet connection." } },
         { "@type": "Question", "name": "Why does my voice sound underwater or robotic after cleaning?", "acceptedAnswer": { "@type": "Answer", "text": "Noise reduction is too strong for that recording. Lower it to 40 to 60 percent. It happens most when loud noise sits under quiet speech." } },
         { "@type": "Question", "name": "Can Shuddha Voice remove echo, music or other voices?", "acceptedAnswer": { "@type": "Answer", "text": "No. It removes steady background noise such as fans, air conditioning and hiss, plus electrical hum. Echo, music and other people talking need different tools." } },
+        { "@type": "Question", "name": "How is Shuddha Voice different from Adobe Podcast Enhance Speech?", "acceptedAnswer": { "@type": "Answer", "text": "Enhance Speech uploads your file to Adobe and rebuilds the voice with an AI model. It can rescue a bad recording, but it sometimes changes how the voice sounds. Shuddha Voice keeps the file on your computer and uses standard audio filters: noise reduction, hum notches, EQ, a de-esser and a leveler. The voice stays yours, though it can't save a recording that is mostly noise or echo." } },
+        { "@type": "Question", "name": "Can I do the same cleanup in Audacity?", "acceptedAnswer": { "@type": "Answer", "text": "Mostly, by hand. Audacity's Noise Reduction, Notch Filter, Filter Curve EQ, Compressor and Loudness Normalization effects cover most of the same steps. Shuddha Voice runs them in one pass with settings tuned for speech, needs no install, and lets you compare before and after at matched loudness." } },
         { "@type": "Question", "name": "Why is the output mono?", "acceptedAnswer": { "@type": "Answer", "text": "A voice is recorded from one point, so two identical channels add nothing. Stereo files are mixed down to mono, which keeps processing faster and files smaller. Video editors play a mono track in both speakers." } },
         { "@type": "Question", "name": "Why does Shuddha Voice export 48 kHz?", "acceptedAnswer": { "@type": "Answer", "text": "48 kHz is the standard sample rate for video, so the WAV goes into Premiere Pro, DaVinci Resolve or CapCut without resampling." } },
         { "@type": "Question", "name": "What is LUFS?", "acceptedAnswer": { "@type": "Answer", "text": "LUFS (loudness units relative to full scale) measures loudness the way people hear it, not just the peaks. It is defined in ITU-R BS.1770. Streaming apps use it to play everything at a similar volume, which is why each platform has a target." } },
@@ -285,6 +288,10 @@
         <p>Noise reduction is too strong for that recording. Lower it to 40 to 60 percent. It happens most when loud noise sits under quiet speech.</p>
         <h3>Can Shuddha Voice remove echo, music or other voices?</h3>
         <p>No. It removes steady background noise such as fans, air conditioning and hiss, plus electrical hum. Echo, music and other people talking need different tools.</p>
+        <h3>How is Shuddha Voice different from Adobe Podcast Enhance Speech?</h3>
+        <p>Enhance Speech uploads your file to Adobe and rebuilds the voice with an AI model. It can rescue a bad recording, but it sometimes changes how the voice sounds. Shuddha Voice keeps the file on your computer and uses standard audio filters: noise reduction, hum notches, EQ, a de-esser and a leveler. The voice stays yours, though it can't save a recording that is mostly noise or echo.</p>
+        <h3>Can I do the same cleanup in Audacity?</h3>
+        <p>Mostly, by hand. Audacity's Noise Reduction, Notch Filter, Filter Curve EQ, Compressor and Loudness Normalization effects cover most of the same steps. Shuddha Voice runs them in one pass with settings tuned for speech, needs no install, and lets you compare before and after at matched loudness.</p>
         <h3>Why is the output mono?</h3>
         <p>A voice is recorded from one point, so two identical channels add nothing. Stereo files are mixed down to mono, which keeps processing faster and files smaller. Video editors play a mono track in both speakers.</p>
         <h3>Why does Shuddha Voice export 48 kHz?</h3>
@@ -316,7 +323,7 @@
 <footer class="foot">
   <section class="privacy">
     <h2>Where your audio goes</h2>
-    <p>Nowhere. The file is decoded and processed inside your browser tab, and the WAV is built on your machine. No analytics, cookies, ads, CDNs or web fonts. <a href="../#privacy">More on privacy</a>.</p>
+    <p>Nowhere. The file is decoded and processed inside your browser tab, and the WAV is built on your machine. No analytics, cookies, ads or CDNs, and the font is served from this site too. <a href="../#privacy">More on privacy</a>.</p>
   </section>
   <section id="maker" class="maker">
     <h2>Made by <a href="https://www.dipeshsapkota7.com.np/" target="_blank" rel="me noopener noreferrer">Dipesh Sapkota</a></h2>

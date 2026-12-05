@@ -40,7 +40,7 @@ Where things live:
 - If you change anything in `dsp.js`, add or update a check in `dsp.test.js` that would fail without your change.
 - Try it in at least Chrome and Firefox, with a real voice recording, in both light and dark themes.
 - Check a phone width (360 px) if you touched layout.
-- Don't add network requests, third-party scripts, fonts, analytics or CDNs. The CSP blocks them on purpose (`connect-src 'none'`).
+- Don't add network requests, third-party scripts, fonts from other sites, analytics or CDNs. The one font, IBM Plex Sans, lives in `fonts/`. The CSP blocks them on purpose (`connect-src 'none'`).
 - Don't add a dependency or a build step. If you think one is really needed, open an issue first so we can talk it through.
 - Keep the Trusted Types rules intact: no `innerHTML`, no `eval`, no inline scripts.
 - If you change visible text or behaviour, update the guide (`guide/index.html`) and `llms.txt` to match.
