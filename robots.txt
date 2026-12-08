@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dszae.github.io/Shuddha-Voice/sitemap.xml
+Sitemap: https://dszae.is-a.dev/Shuddha-Voice/sitemap.xml

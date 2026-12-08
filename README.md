@@ -2,9 +2,9 @@
 
 **Free voice cleanup that runs in your browser.** Drop in a voice recording and Shuddha Voice takes out background noise and electrical hum, softens harsh S sounds, evens out the level and sets the loudness for YouTube or podcasts. You get back a 48 kHz, 24-bit WAV. Nothing is uploaded: the page isn't allowed to send your audio anywhere.
 
-[**Open Shuddha Voice →**](https://dszae.github.io/Shuddha-Voice/) &nbsp;·&nbsp; [Two-minute guide](https://dszae.github.io/Shuddha-Voice/guide/) &nbsp;·&nbsp; [Report a bug](https://github.com/Dszae/Shuddha-Voice/issues/new?template=bug_report.md)
+[**Open Shuddha Voice →**](https://dszae.is-a.dev/Shuddha-Voice/) &nbsp;·&nbsp; [Two-minute guide](https://dszae.is-a.dev/Shuddha-Voice/guide/) &nbsp;·&nbsp; [Report a bug](https://github.com/Dszae/Shuddha-Voice/issues/new?template=bug_report.md)
 
-[![Live site](https://img.shields.io/badge/live-dszae.github.io%2FShuddha--Voice-c8402a)](https://dszae.github.io/Shuddha-Voice/)
+[![Live site](https://img.shields.io/badge/live-dszae.is-a.dev%2FShuddha--Voice-c8402a)](https://dszae.is-a.dev/Shuddha-Voice/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1c1a16)](LICENSE)
 ![No dependencies](https://img.shields.io/badge/dependencies-0-6b655a)
 
@@ -26,11 +26,11 @@ It opens WAV, MP3, M4A, AAC, OGG and FLAC, plus MP4, MOV and WEBM video (it uses
 
 ## How to use it
 
-1. Open [dszae.github.io/Shuddha-Voice](https://dszae.github.io/Shuddha-Voice/) and drop a file anywhere on the page, or press **Record from mic**.
+1. Open [dszae.is-a.dev/Shuddha-Voice](https://dszae.is-a.dev/Shuddha-Voice/) and drop a file anywhere on the page, or press **Record from mic**.
 2. It cleans the file with sensible defaults straight away. The progress pill on the waveform shows which step it is on and has a **Cancel** button. Press Space to play and B to flip between Before and After.
 3. Adjust if you want (Ctrl+Z and Ctrl+Shift+Z undo and redo settings), then press **Download WAV**. The file is saved as `<your-file>-clean.wav`; your original isn't touched.
 
-The [guide](https://dszae.github.io/Shuddha-Voice/guide/) explains every setting, gives starting points for common mics (phone, laptop, USB, lavalier) and covers recording tips.
+The [guide](https://dszae.is-a.dev/Shuddha-Voice/guide/) explains every setting, gives starting points for common mics (phone, laptop, USB, lavalier) and covers recording tips.
 
 <table>
   <tr>

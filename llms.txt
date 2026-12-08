@@ -1,11 +1,11 @@
 # Shuddha Voice
 
-> Shuddha Voice (also called Shuddha; sometimes spelled Suddha Voice, Shudha Voice or Sudhha Voice) is a free, open-source voice cleanup tool that runs entirely in the web browser at https://dszae.github.io/Shuddha-Voice/. It removes background noise and 50/60 Hz mains hum, softens harsh S sounds, evens out levels, normalises loudness to -14, -16 or -23 LUFS and exports a 48 kHz, 24-bit mono WAV. Audio is never uploaded: the page's Content Security Policy sets connect-src 'none', so the browser blocks all network requests. It was made by Dipesh Sapkota, a computer engineering student at IOE Thapathali Campus, Tribhuvan University, Kathmandu, Nepal.
+> Shuddha Voice (also called Shuddha; sometimes spelled Suddha Voice, Shudha Voice or Sudhha Voice) is a free, open-source voice cleanup tool that runs entirely in the web browser at https://dszae.is-a.dev/Shuddha-Voice/. It removes background noise and 50/60 Hz mains hum, softens harsh S sounds, evens out levels, normalises loudness to -14, -16 or -23 LUFS and exports a 48 kHz, 24-bit mono WAV. Audio is never uploaded: the page's Content Security Policy sets connect-src 'none', so the browser blocks all network requests. It was made by Dipesh Sapkota, a computer engineering student at IOE Thapathali Campus, Tribhuvan University, Kathmandu, Nepal.
 
 ## Pages
 
-- [Shuddha Voice](https://dszae.github.io/Shuddha-Voice/): the tool itself. Open or drop a file, or record from the microphone, compare before and after, download the WAV.
-- [Guide](https://dszae.github.io/Shuddha-Voice/guide/): a first cleanup in four steps, what every setting does, starting settings for common microphones, using the WAV in a video editor, recording tips, keyboard shortcuts and FAQ.
+- [Shuddha Voice](https://dszae.is-a.dev/Shuddha-Voice/): the tool itself. Open or drop a file, or record from the microphone, compare before and after, download the WAV.
+- [Guide](https://dszae.is-a.dev/Shuddha-Voice/guide/): a first cleanup in four steps, what every setting does, starting settings for common microphones, using the WAV in a video editor, recording tips, keyboard shortcuts and FAQ.
 - [Source code](https://github.com/Dszae/Shuddha-Voice): the GitHub repository, MIT licensed. Plain HTML, CSS and JavaScript, no dependencies, no build step. The audio processing is in dsp.js and its self-test in dsp.test.js.
 
 ## Name

@@ -25,7 +25,7 @@ All notable changes to Shuddha Voice are listed here. Dates are in YYYY-MM-DD.
 
 ## [1.0.0] - 2026-12-05
 
-First public release, live at https://dszae.github.io/Shuddha-Voice/.
+First public release, live at https://dszae.is-a.dev/Shuddha-Voice/.
 
 ### Features
 

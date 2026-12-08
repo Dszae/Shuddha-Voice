@@ -4,7 +4,7 @@ Shuddha Voice promises that audio never leaves the user's computer. Anything tha
 
 ## Supported version
 
-Only the latest code on `main`, which is what runs at https://dszae.github.io/Shuddha-Voice/, gets fixes.
+Only the latest code on `main`, which is what runs at https://dszae.is-a.dev/Shuddha-Voice/, gets fixes.
 
 ## Reporting a vulnerability
 
